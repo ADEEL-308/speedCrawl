@@ -11,3 +11,7 @@ class FetchError(speedCrawlError):
 
 class RobotsDenied(speedCrawlError):
     """robots.txt disallowed the URL and --robots was enabled."""
+
+
+class ExtractionError(speedCrawlError):
+    """Structured extraction failed (bad schema, provider error, invalid JSON)."""
