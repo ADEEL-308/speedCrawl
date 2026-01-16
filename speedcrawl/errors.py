@@ -15,3 +15,7 @@ class RobotsDenied(speedCrawlError):
 
 class ExtractionError(speedCrawlError):
     """Structured extraction failed (bad schema, provider error, invalid JSON)."""
+
+
+class RenderError(speedCrawlError):
+    """Playwright is missing or the JS page could not be rendered."""
