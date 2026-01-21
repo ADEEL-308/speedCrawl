@@ -6,3 +6,4 @@ No extra dependency: sqlite3 ships with Python.
 from __future__ import annotations
 
 import hashlib
+import json
