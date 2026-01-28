@@ -13,3 +13,11 @@ import time
 from contextlib import contextmanager
 from pathlib import Path
 from typing import Any, Iterator
+
+
+def default_cache_path() -> Path:
+    """Cache location, overridable with the SPEEDCRAWL_CACHE env var."""
+    override = os.environ.get("SPEEDCRAWL_CACHE")
+    if override:
+        return Path(override).expanduser()
+    return Path.home() / ".speedcrawl" / "cache.sqlite3"
