@@ -10,3 +10,4 @@ from urllib.parse import urlparse
 from urllib.robotparser import RobotFileParser
 
 import requests
+from bs4 import BeautifulSoup
