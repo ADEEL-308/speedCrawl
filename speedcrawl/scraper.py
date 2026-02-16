@@ -18,3 +18,5 @@ import trafilatura
 
 from .cache import Cache, default_cache_path
 from .errors import FetchError, RobotsDenied
+
+DEFAULT_USER_AGENT = "speedCrawl/1.0 (+https://github.com/ADEEL-308/speedCrawl; free local web scraper)"
