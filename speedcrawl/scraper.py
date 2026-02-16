@@ -17,3 +17,4 @@ from urllib3.util.retry import Retry
 import trafilatura
 
 from .cache import Cache, default_cache_path
+from .errors import FetchError, RobotsDenied
