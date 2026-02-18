@@ -41,3 +41,16 @@ class ScrapeResult:
 
     def to_dict(self) -> dict[str, Any]:
         return asdict(self)
+
+
+def normalize_url(url: str) -> str:
+    """Add a scheme if the user forgot it, and reject obviously bad input."""
+    url = url.strip()
+    if not url:
+        raise ValueError("URL must not be empty")
+    if not urlparse(url).scheme:
+        url = "https://" + url
+    parsed = urlparse(url)
+    if parsed.scheme not in {"http", "https"} or not parsed.netloc:
+        raise ValueError(f"Not a valid http(s) URL: {url!r}")
+    return url
