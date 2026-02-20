@@ -71,3 +71,19 @@ def _make_session() -> requests.Session:
     session.mount("http://", adapter)
     session.mount("https://", adapter)
     return session
+
+
+def robots_allowed(url: str, user_agent: str = DEFAULT_USER_AGENT, timeout: float = 10) -> bool:
+    """Check /robots.txt. Network failures are treated as 'allowed'."""
+    parsed = urlparse(url)
+    robots_url = f"{parsed.scheme}://{parsed.netloc}/robots.txt"
+    parser = RobotFileParser()
+    parser.set_url(robots_url)
+    try:
+        response = _make_session().get(robots_url, timeout=timeout, headers={"User-Agent": user_agent})
+        if response.status_code >= 400:
+            return True
+        parser.parse(response.text.splitlines())
+    except requests.RequestException:
+        return True
+    return parser.can_fetch(user_agent, url)
