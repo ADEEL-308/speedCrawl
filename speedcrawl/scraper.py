@@ -87,3 +87,19 @@ def robots_allowed(url: str, user_agent: str = DEFAULT_USER_AGENT, timeout: floa
     except requests.RequestException:
         return True
     return parser.can_fetch(user_agent, url)
+
+
+def _get_title(soup: BeautifulSoup) -> str | None:
+    if soup.title and soup.title.string:
+        title = soup.title.string.strip()
+        if title:
+            return title
+    og = soup.find("meta", attrs={"property": "og:title"})
+    if og and og.get("content"):
+        return og["content"].strip()
+    h1 = soup.find("h1")
+    if h1:
+        text = h1.get_text(" ", strip=True)
+        if text:
+            return text
+    return None
