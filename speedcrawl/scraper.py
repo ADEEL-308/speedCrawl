@@ -103,3 +103,30 @@ def _get_title(soup: BeautifulSoup) -> str | None:
         if text:
             return text
     return None
+
+
+def _fallback_markdown(soup: BeautifulSoup) -> str:
+    """Used when trafilatura can't find article content (e.g. docs pages)."""
+    blocks: list[str] = []
+    seen: set[int] = set()
+    for node in soup.find_all(["h1", "h2", "h3", "h4", "h5", "h6", "p", "li", "blockquote", "pre"]):
+        if id(node) in seen:
+            continue
+        if node.find_parent(["pre", "blockquote"]) and node.name not in {"pre", "blockquote"}:
+            continue
+        text = node.get_text(" ", strip=True) if node.name != "pre" else node.get_text("\n", strip=True)
+        if not text:
+            continue
+        if node.name.startswith("h"):
+            level = int(node.name[1])
+            blocks.append(f"{'#' * level} {text}")
+        elif node.name == "li":
+            blocks.append(f"- {text}")
+        elif node.name == "blockquote":
+            blocks.append("\n".join("> " + line for line in text.splitlines()))
+        elif node.name == "pre":
+            blocks.append("```\n" + text + "\n```")
+        else:
+            blocks.append(text)
+        seen.add(id(node))
+    return "\n\n".join(blocks)
