@@ -130,3 +130,54 @@ def _fallback_markdown(soup: BeautifulSoup) -> str:
             blocks.append(text)
         seen.add(id(node))
     return "\n\n".join(blocks)
+
+
+def extract(html: str, url: str | None = None, *, raw: bool = False) -> tuple[str, str, dict[str, str | None]]:
+    """Return (markdown, plain_text, metadata) from raw HTML."""
+    soup = BeautifulSoup(html, "html.parser")
+    metadata: dict[str, str | None] = {
+        "title": _get_title(soup),
+        "author": None,
+        "published_at": None,
+        "description": None,
+    }
+
+    og_desc = soup.find("meta", attrs={"property": "og:description"}) or soup.find("meta", attrs={"name": "description"})
+    if og_desc and og_desc.get("content"):
+        metadata["description"] = og_desc["content"].strip()
+
+    try:
+        meta = trafilatura.extract_metadata(html, default_url=url)
+        if meta is not None:
+            metadata["title"] = meta.title or metadata["title"]
+            metadata["author"] = meta.author
+            metadata["published_at"] = meta.date
+            metadata["description"] = meta.description or metadata["description"]
+    except (ValueError, TypeError):
+        pass
+
+    if raw:
+        return html, soup.get_text(" ", strip=True), metadata
+
+    markdown = trafilatura.extract(
+        html,
+        output_format="markdown",
+        include_comments=False,
+        include_tables=True,
+        include_links=True,
+        favor_recall=True,
+        url=url,
+    )
+    text = trafilatura.extract(
+        html,
+        output_format="txt",
+        include_comments=False,
+        include_tables=True,
+        favor_recall=True,
+        url=url,
+    )
+    if not markdown or not markdown.strip():
+        markdown = _fallback_markdown(soup)
+    if not text or not text.strip():
+        text = soup.get_text(" ", strip=True)
+    return markdown.strip(), text.strip(), metadata
