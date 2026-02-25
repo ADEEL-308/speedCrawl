@@ -181,3 +181,119 @@ def extract(html: str, url: str | None = None, *, raw: bool = False) -> tuple[st
     if not text or not text.strip():
         text = soup.get_text(" ", strip=True)
     return markdown.strip(), text.strip(), metadata
+
+
+def scrape(
+    url: str,
+    *,
+    timeout: float = 20.0,
+    use_cache: bool = True,
+    cache_ttl: float = 86400.0,
+    raw: bool = False,
+    check_robots: bool = False,
+    cache_path: str | None = None,
+    user_agent: str = DEFAULT_USER_AGENT,
+    refresh: bool = False,
+    return_html: bool = False,
+    render: bool = False,
+    render_wait_ms: int = 1500,
+    render_wait_until: str = "domcontentloaded",
+    render_scroll: bool = False,
+) -> ScrapeResult:
+    """Scrape one URL into a ScrapeResult.
+
+    Args:
+        url: target URL (https:// added if missing).
+        timeout: per-request timeout in seconds.
+        use_cache: read/write the SQLite cache.
+        cache_ttl: seconds before a cached entry expires; -1 = forever.
+        raw: keep raw HTML instead of extracting clean Markdown.
+        check_robots: honour robots.txt (off by default for local use).
+        cache_path: override cache database path.
+        user_agent: User-Agent header.
+        refresh: ignore the cached copy but write a fresh one.
+        return_html: include raw HTML in the result (used by the crawler).
+        render: execute JavaScript with Playwright/Chromium before extraction.
+        render_wait_ms: extra pause after page load (lets JS settle).
+        render_wait_until: goto wait condition (load/domcontentloaded/networkidle/commit).
+        render_scroll: scroll to the bottom to trigger lazy-loaded content.
+    """
+    url = normalize_url(url)
+    started = time.monotonic()
+    cache_prefix = "render::" if render else ""
+
+    cache = Cache(cache_path) if use_cache else None
+    if cache is not None:
+        cached = None if refresh else cache.get(url, cache_ttl, cache_prefix)
+        if cached is not None:
+            cached["from_cache"] = True
+            return ScrapeResult(**cached)
+
+    if check_robots and not robots_allowed(url, user_agent=user_agent, timeout=timeout):
+        raise RobotsDenied(f"robots.txt disallows scraping: {url}")
+
+    if render:
+        from .render import render_page
+
+        rendered = render_page(
+            url,
+            wait_until=render_wait_until,
+            extra_wait_ms=render_wait_ms,
+            scroll=render_scroll,
+            timeout_ms=int(timeout * 1000),
+            user_agent=user_agent,
+        )
+        page_html = rendered.html
+        final_url = rendered.final_url
+        status_code = rendered.status_code
+        if status_code >= 400:
+            raise FetchError(f"HTTP {status_code} for {url}")
+    else:
+        headers = {
+            "User-Agent": user_agent,
+            "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+            "Accept-Language": "en-US,en;q=0.9",
+        }
+        try:
+            response = _make_session().get(url, timeout=timeout, headers=headers, allow_redirects=True)
+        except requests.RequestException as exc:
+            raise FetchError(f"Failed to fetch {url}: {exc}") from exc
+
+        if response.status_code >= 400:
+            raise FetchError(f"HTTP {response.status_code} for {url}")
+
+        content_type = response.headers.get("Content-Type", "")
+        if "html" not in content_type and "text/" not in content_type and not content_type:
+            raise FetchError(f"Unsupported content type {content_type!r} for {url}")
+
+        response.encoding = response.encoding or "utf-8"
+        page_html = response.text
+        final_url = str(response.url)
+        status_code = response.status_code
+
+    html = page_html if return_html else ""
+    markdown, text, metadata = extract(page_html, url=final_url, raw=raw)
+
+    result = ScrapeResult(
+        url=url,
+        final_url=final_url,
+        status_code=status_code,
+        title=metadata.get("title"),
+        author=metadata.get("author"),
+        published_at=metadata.get("published_at"),
+        description=metadata.get("description"),
+        markdown=markdown,
+        text=text,
+        html=html,
+        word_count=len(text.split()),
+        elapsed_ms=int((time.monotonic() - started) * 1000),
+        from_cache=False,
+    )
+
+    if cache is not None:
+        payload = result.to_dict()
+        payload["from_cache"] = False
+        payload.pop("html", None)  # raw HTML is not worth caching
+        cache.set(url, payload, cache_prefix)
+
+    return result
