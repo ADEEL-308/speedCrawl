@@ -1,0 +1,7 @@
+"""Local web search.
+
+Providers:
+  - searxng : self-hosted SearXNG (free, private, no external API key)
+  - bing    : HTML scrape fallback so search works with zero setup
+  - auto    : try SearXNG first, fall back to Bing if it is not running
+"""
