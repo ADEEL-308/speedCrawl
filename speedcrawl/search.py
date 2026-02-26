@@ -5,3 +5,5 @@ Providers:
   - bing    : HTML scrape fallback so search works with zero setup
   - auto    : try SearXNG first, fall back to Bing if it is not running
 """
+
+from __future__ import annotations
