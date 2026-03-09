@@ -17,3 +17,5 @@ from urllib.parse import parse_qs, urlparse
 
 import requests
 from bs4 import BeautifulSoup
+
+from .cache import Cache
