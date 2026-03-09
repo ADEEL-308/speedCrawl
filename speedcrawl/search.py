@@ -16,3 +16,4 @@ from typing import Any
 from urllib.parse import parse_qs, urlparse
 
 import requests
+from bs4 import BeautifulSoup
