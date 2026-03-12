@@ -21,3 +21,5 @@ from bs4 import BeautifulSoup
 from .cache import Cache
 from .errors import FetchError
 from .scraper import DEFAULT_USER_AGENT, scrape
+
+BING_URL = "https://www.bing.com/search"
