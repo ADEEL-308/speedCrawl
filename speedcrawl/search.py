@@ -23,3 +23,4 @@ from .errors import FetchError
 from .scraper import DEFAULT_USER_AGENT, scrape
 
 BING_URL = "https://www.bing.com/search"
+DEFAULT_SEARXNG_URL = "http://127.0.0.1:8080"
