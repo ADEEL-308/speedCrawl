@@ -24,3 +24,16 @@ from .scraper import DEFAULT_USER_AGENT, scrape
 
 BING_URL = "https://www.bing.com/search"
 DEFAULT_SEARXNG_URL = "http://127.0.0.1:8080"
+
+
+@dataclass
+class SearchResponse:
+    query: str
+    provider: str
+    results: list[dict[str, Any]] = field(default_factory=list)
+    result_count: int = 0
+    elapsed_ms: int = 0
+    from_cache: bool = False
+
+    def to_dict(self) -> dict[str, Any]:
+        return asdict(self)
