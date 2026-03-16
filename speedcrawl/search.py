@@ -37,3 +37,19 @@ class SearchResponse:
 
     def to_dict(self) -> dict[str, Any]:
         return asdict(self)
+
+
+def decode_bing_url(href: str) -> str:
+    """Bing wraps result links in /ck/a?u=a1<base64url>."""
+    if "/ck/a" not in href:
+        return href
+    encoded = parse_qs(urlparse(href).query).get("u", [""])[0]
+    if encoded.startswith("a1"):
+        encoded = encoded[2:]
+    if not encoded:
+        return href
+    try:
+        padded = encoded + "=" * (-len(encoded) % 4)
+        return base64.urlsafe_b64decode(padded).decode("utf-8")
+    except (ValueError, UnicodeDecodeError):
+        return href
