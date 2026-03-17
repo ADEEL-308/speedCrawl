@@ -53,3 +53,12 @@ def decode_bing_url(href: str) -> str:
         return base64.urlsafe_b64decode(padded).decode("utf-8")
     except (ValueError, UnicodeDecodeError):
         return href
+
+
+def _hit(title: str, url: str, snippet: str = "", source: str = "") -> dict[str, Any]:
+    return {
+        "title": " ".join(title.split()),
+        "url": url,
+        "snippet": " ".join(snippet.split()),
+        "source": source,
+    }
