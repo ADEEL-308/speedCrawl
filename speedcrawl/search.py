@@ -72,3 +72,38 @@ def _parse_searxng(payload: dict[str, Any], limit: int) -> list[dict[str, Any]]:
             continue
         hits.append(_hit(item.get("title") or url, url, item.get("content") or "", item.get("engine") or "searxng"))
     return hits
+
+
+def search_searxng(
+    query: str,
+    *,
+    base_url: str = DEFAULT_SEARXNG_URL,
+    limit: int = 10,
+    timeout: float = 10.0,
+    engines: str | None = None,
+) -> list[dict[str, Any]]:
+    """Query SearXNG. `engines` e.g. 'google' makes Google the primary source."""
+    endpoint = base_url.rstrip("/") + "/search"
+    # NOTE: sending `language=en` makes SearXNG's duckduckgo engine hit a CAPTCHA.
+    # Leave language unset so both google and duckduckgo work.
+    params: dict[str, Any] = {"q": query, "format": "json"}
+    if engines:
+        params["engines"] = engines
+
+    def request(extra: dict[str, Any]) -> dict[str, Any]:
+        response = requests.get(
+            endpoint,
+            params={**params, **extra},
+            headers={"User-Agent": DEFAULT_USER_AGENT, "Accept": "application/json"},
+            timeout=timeout,
+        )
+        response.raise_for_status()
+        return response.json()
+
+    payload = request({})
+    hits = _parse_searxng(payload, limit)
+    # If the preferred engine returned nothing (rate limit/captcha), try all engines.
+    if not hits and engines:
+        params.pop("engines", None)
+        hits = _parse_searxng(request({}), limit)
+    return hits
