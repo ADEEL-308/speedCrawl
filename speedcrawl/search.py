@@ -62,3 +62,13 @@ def _hit(title: str, url: str, snippet: str = "", source: str = "") -> dict[str,
         "snippet": " ".join(snippet.split()),
         "source": source,
     }
+
+
+def _parse_searxng(payload: dict[str, Any], limit: int) -> list[dict[str, Any]]:
+    hits: list[dict[str, Any]] = []
+    for item in payload.get("results", [])[:limit]:
+        url = item.get("url") or ""
+        if not url:
+            continue
+        hits.append(_hit(item.get("title") or url, url, item.get("content") or "", item.get("engine") or "searxng"))
+    return hits
