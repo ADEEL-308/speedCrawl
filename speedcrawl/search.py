@@ -107,3 +107,35 @@ def search_searxng(
         params.pop("engines", None)
         hits = _parse_searxng(request({}), limit)
     return hits
+
+
+def search_bing(query: str, *, limit: int = 10, timeout: float = 10.0) -> list[dict[str, Any]]:
+    response = requests.get(
+        BING_URL,
+        params={"q": query, "count": min(max(limit, 1), 50)},
+        headers={
+            "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) "
+            "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Safari/537.36",
+            "Accept-Language": "en-US,en;q=0.9",
+        },
+        timeout=timeout,
+    )
+    response.raise_for_status()
+    soup = BeautifulSoup(response.text, "html.parser")
+    hits: list[dict[str, Any]] = []
+    for item in soup.select("li.b_algo"):
+        link = item.select_one("h2 a")
+        if not link or not link.get("href"):
+            continue
+        snippet_node = item.select_one(".b_caption p") or item.select_one("p")
+        hits.append(
+            _hit(
+                link.get_text(" ", strip=True),
+                decode_bing_url(link["href"]),
+                snippet_node.get_text(" ", strip=True) if snippet_node else "",
+                "bing",
+            )
+        )
+        if len(hits) >= limit:
+            break
+    return hits
