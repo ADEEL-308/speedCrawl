@@ -139,3 +139,13 @@ def search_bing(query: str, *, limit: int = 10, timeout: float = 10.0) -> list[d
         if len(hits) >= limit:
             break
     return hits
+
+
+def _provider_chain(provider: str) -> list[str]:
+    if provider == "auto":
+        return ["searxng", "bing"]
+    if provider == "duckduckgo":
+        return ["searxng"]
+    if provider in {"searxng", "bing"}:
+        return [provider]
+    raise ValueError(f"Unknown search provider {provider!r}; choose auto, searxng, duckduckgo or bing")
