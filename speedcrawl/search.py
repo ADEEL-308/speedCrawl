@@ -149,3 +149,14 @@ def _provider_chain(provider: str) -> list[str]:
     if provider in {"searxng", "bing"}:
         return [provider]
     raise ValueError(f"Unknown search provider {provider!r}; choose auto, searxng, duckduckgo or bing")
+
+
+def _enrich(hits: list[dict[str, Any]], scrape_limit: int, timeout: float) -> None:
+    """Optionally attach full Markdown from the top N result pages."""
+    for hit in hits[:scrape_limit]:
+        try:
+            result = scrape(hit["url"], timeout=timeout)
+            hit["markdown"] = result.markdown
+        except Exception as exc:  # a dead result must not kill the whole search
+            hit["markdown"] = ""
+            hit["scrape_error"] = str(exc)
