@@ -160,3 +160,81 @@ def _enrich(hits: list[dict[str, Any]], scrape_limit: int, timeout: float) -> No
         except Exception as exc:  # a dead result must not kill the whole search
             hit["markdown"] = ""
             hit["scrape_error"] = str(exc)
+
+
+def search(
+    query: str,
+    *,
+    limit: int = 10,
+    provider: str | None = None,
+    searxng_url: str | None = None,
+    timeout: float = 10.0,
+    use_cache: bool = True,
+    cache_ttl: float = 3600.0,
+    cache_path: str | None = None,
+    scrape_results: bool = False,
+    scrape_limit: int = 3,
+    engines: str | None = None,
+) -> SearchResponse:
+    """Search the web and return a SearchResponse.
+
+    With provider='auto' (default), SearXNG is tried first and Bing is used
+    when SearXNG is not running. SearXNG queries the 'google' engine by default;
+    override with `engines` or SPEEDCRAWL_SEARXNG_ENGINES.
+    """
+    query = query.strip()
+    if not query:
+        raise ValueError("Search query must not be empty")
+    limit = max(1, min(int(limit), 50))
+    provider = provider or os.environ.get("SPEEDCRAWL_SEARCH_PROVIDER", "auto")
+    base_url = searxng_url or os.environ.get("SPEEDCRAWL_SEARXNG_URL", DEFAULT_SEARXNG_URL)
+    explicit_engines = engines is not None
+    engines = engines if explicit_engines else os.environ.get("SPEEDCRAWL_SEARXNG_ENGINES", "google")
+    if provider == "duckduckgo" and not explicit_engines:
+        engines = "duckduckgo"
+    chain = _provider_chain(provider)
+
+    cache = Cache(cache_path) if use_cache else None
+    cache_key = f"search::{provider}::{engines}::{scrape_results}::{scrape_limit}::{limit}::{query.lower()}"
+    if cache is not None:
+        cached = cache.get(cache_key, cache_ttl)
+        if cached is not None:
+            cached["from_cache"] = True
+            return SearchResponse(**cached)
+
+    started = time.monotonic()
+    hits: list[dict[str, Any]] = []
+    used = ""
+    errors: list[str] = []
+    for name in chain:
+        try:
+            if name == "searxng":
+                hits = search_searxng(
+                    query, base_url=base_url, limit=limit, timeout=timeout, engines=engines
+                )
+            else:
+                hits = search_bing(query, limit=limit, timeout=timeout)
+            used = name
+            break
+        except (requests.RequestException, ValueError, KeyError) as exc:
+            errors.append(f"{name}: {exc}")
+
+    if not used:
+        raise FetchError("All search providers failed (" + "; ".join(errors) + ")")
+
+    if scrape_results:
+        _enrich(hits, scrape_limit, timeout)
+
+    response = SearchResponse(
+        query=query,
+        provider=used,
+        results=hits,
+        result_count=len(hits),
+        elapsed_ms=int((time.monotonic() - started) * 1000),
+        from_cache=False,
+    )
+    if cache is not None:
+        payload = response.to_dict()
+        payload["from_cache"] = False
+        cache.set(cache_key, payload)
+    return response
