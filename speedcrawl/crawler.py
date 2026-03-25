@@ -1,1 +1,3 @@
 """Breadth-first crawler: follow same-domain links and scrape each page."""
+
+from __future__ import annotations
