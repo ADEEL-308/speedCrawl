@@ -9,3 +9,5 @@ from dataclasses import asdict, dataclass, field
 from pathlib import Path
 from typing import Any
 from urllib.parse import urldefrag, urljoin, urlparse
+
+from bs4 import BeautifulSoup
