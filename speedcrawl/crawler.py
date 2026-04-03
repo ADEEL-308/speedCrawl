@@ -11,3 +11,5 @@ from typing import Any
 from urllib.parse import urldefrag, urljoin, urlparse
 
 from bs4 import BeautifulSoup
+
+from .errors import speedCrawlError
