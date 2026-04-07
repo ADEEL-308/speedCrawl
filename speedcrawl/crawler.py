@@ -20,3 +20,4 @@ SKIP_EXT = re.compile(
     r"mp[34]|avi|mov|exe|dmg|apk|bin|iso|css|js|json|xml|rss|atom)(?:\?|$)",
     re.IGNORECASE,
 )
+SKIP_SCHEMES = ("javascript:", "mailto:", "tel:", "data:", "#")
