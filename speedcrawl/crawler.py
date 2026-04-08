@@ -21,3 +21,17 @@ SKIP_EXT = re.compile(
     re.IGNORECASE,
 )
 SKIP_SCHEMES = ("javascript:", "mailto:", "tel:", "data:", "#")
+
+
+@dataclass
+class CrawlResponse:
+    start_url: str
+    pages: list[dict[str, Any]] = field(default_factory=list)
+    failed: list[dict[str, str]] = field(default_factory=list)
+    pages_crawled: int = 0
+    errors: int = 0
+    elapsed_ms: int = 0
+    output_dir: str | None = None
+
+    def to_dict(self) -> dict[str, Any]:
+        return asdict(self)
