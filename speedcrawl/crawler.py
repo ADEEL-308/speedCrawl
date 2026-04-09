@@ -35,3 +35,7 @@ class CrawlResponse:
 
     def to_dict(self) -> dict[str, Any]:
         return asdict(self)
+
+
+def _canonical(url: str) -> str:
+    return urldefrag(url)[0]
