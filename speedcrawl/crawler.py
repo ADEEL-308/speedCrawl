@@ -39,3 +39,20 @@ class CrawlResponse:
 
 def _canonical(url: str) -> str:
     return urldefrag(url)[0]
+
+
+def _links_from_html(html: str, base_url: str) -> list[str]:
+    soup = BeautifulSoup(html, "html.parser")
+    links: list[str] = []
+    for anchor in soup.find_all("a", href=True):
+        href = anchor["href"].strip()
+        if not href or href.lower().startswith(SKIP_SCHEMES):
+            continue
+        absolute = urljoin(base_url, href)
+        parsed = urlparse(absolute)
+        if parsed.scheme not in {"http", "https"}:
+            continue
+        if SKIP_EXT.search(parsed.path):
+            continue
+        links.append(_canonical(absolute))
+    return links
