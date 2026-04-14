@@ -11,3 +11,5 @@ Two modes:
       none | ollama | opencode | openai-compatible | anthropic
       Selected with SPEEDCRAWL_LLM_PROVIDER. Provider calls use only the standard library.
 """
+
+from __future__ import annotations
