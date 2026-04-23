@@ -23,3 +23,4 @@ from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
 from .errors import ExtractionError
+from .scraper import scrape
