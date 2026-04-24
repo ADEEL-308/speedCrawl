@@ -24,3 +24,5 @@ from urllib.request import Request, urlopen
 
 from .errors import ExtractionError
 from .scraper import scrape
+
+PROVIDERS = ("none", "ollama", "opencode", "openai-compatible", "anthropic")
