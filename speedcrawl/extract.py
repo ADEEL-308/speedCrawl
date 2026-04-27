@@ -26,3 +26,4 @@ from .errors import ExtractionError
 from .scraper import scrape
 
 PROVIDERS = ("none", "ollama", "opencode", "openai-compatible", "anthropic")
+DEFAULT_MAX_CHARS = 12000
