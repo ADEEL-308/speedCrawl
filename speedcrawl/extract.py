@@ -44,3 +44,10 @@ class ExtractionResponse:
 
     def to_dict(self) -> dict[str, Any]:
         return asdict(self)
+
+
+def resolve_provider(provider: str | None = None) -> str:
+    chosen = (provider or os.environ.get("SPEEDCRAWL_LLM_PROVIDER", "none")).strip().lower()
+    if chosen not in PROVIDERS:
+        raise ExtractionError(f"Unknown LLM provider {chosen!r}; choose one of: {', '.join(PROVIDERS)}")
+    return chosen
