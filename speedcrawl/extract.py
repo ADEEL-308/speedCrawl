@@ -27,3 +27,20 @@ from .scraper import scrape
 
 PROVIDERS = ("none", "ollama", "opencode", "openai-compatible", "anthropic")
 DEFAULT_MAX_CHARS = 12000
+
+
+@dataclass
+class ExtractionResponse:
+    url: str
+    mode: str  # "agent" (Mode A) or "llm" (Mode B)
+    provider: str
+    schema: dict[str, Any]
+    instruction: str
+    markdown: str = ""
+    data: dict[str, Any] | list[Any] | None = None
+    raw_output: str | None = None
+    word_count: int = 0
+    elapsed_ms: int = 0
+
+    def to_dict(self) -> dict[str, Any]:
+        return asdict(self)
