@@ -51,3 +51,18 @@ def resolve_provider(provider: str | None = None) -> str:
     if chosen not in PROVIDERS:
         raise ExtractionError(f"Unknown LLM provider {chosen!r}; choose one of: {', '.join(PROVIDERS)}")
     return chosen
+
+
+def normalize_schema(schema: dict[str, Any] | str) -> dict[str, Any]:
+    """Accept a dict or a JSON string; make sure it is an object schema."""
+    if isinstance(schema, str):
+        try:
+            schema = json.loads(schema)
+        except ValueError as exc:
+            raise ExtractionError(f"Schema is not valid JSON: {exc}") from exc
+    if not isinstance(schema, dict):
+        raise ExtractionError("Schema must be a JSON object")
+    if not schema:
+        raise ExtractionError("Schema must not be empty")
+    schema.setdefault("type", "object")
+    return schema
