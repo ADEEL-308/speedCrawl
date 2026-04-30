@@ -66,3 +66,17 @@ def normalize_schema(schema: dict[str, Any] | str) -> dict[str, Any]:
         raise ExtractionError("Schema must not be empty")
     schema.setdefault("type", "object")
     return schema
+
+
+def build_prompt(schema: dict[str, Any], markdown: str, instruction: str | None) -> str:
+    parts = [
+        "You are a precise data extraction assistant.",
+        "Extract the requested information from the web page text below.",
+        "Return ONLY valid JSON that conforms to this JSON Schema:",
+        json.dumps(schema, ensure_ascii=False, indent=2),
+    ]
+    if instruction:
+        parts.append("Additional instruction: " + instruction)
+    parts.append("Web page text:\n" + markdown)
+    parts.append("JSON output:")
+    return "\n\n".join(parts)
