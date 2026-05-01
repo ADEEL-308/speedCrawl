@@ -80,3 +80,17 @@ def build_prompt(schema: dict[str, Any], markdown: str, instruction: str | None)
     parts.append("Web page text:\n" + markdown)
     parts.append("JSON output:")
     return "\n\n".join(parts)
+
+
+def _http_json(url: str, body: dict[str, Any], headers: dict[str, str] | None = None, timeout: float = 60.0) -> dict[str, Any]:
+    data = json.dumps(body).encode("utf-8")
+    request_headers = {"Content-Type": "application/json", **(headers or {})}
+    request = Request(url, data=data, headers=request_headers, method="POST")
+    try:
+        with urlopen(request, timeout=timeout) as response:
+            return json.loads(response.read().decode("utf-8"))
+    except HTTPError as exc:
+        detail = exc.read().decode("utf-8", errors="replace")[:400]
+        raise ExtractionError(f"HTTP {exc.code} from {url}: {detail}") from exc
+    except (URLError, TimeoutError, ValueError) as exc:
+        raise ExtractionError(f"Request to {url} failed: {exc}") from exc
