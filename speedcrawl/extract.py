@@ -94,3 +94,22 @@ def _http_json(url: str, body: dict[str, Any], headers: dict[str, str] | None = 
         raise ExtractionError(f"HTTP {exc.code} from {url}: {detail}") from exc
     except (URLError, TimeoutError, ValueError) as exc:
         raise ExtractionError(f"Request to {url} failed: {exc}") from exc
+
+
+def _call_ollama(prompt: str, schema: dict[str, Any], timeout: float) -> str:
+    base = os.environ.get("SPEEDCRAWL_OLLAMA_URL", "http://127.0.0.1:11434").rstrip("/")
+    model = os.environ.get("SPEEDCRAWL_OLLAMA_MODEL", "qwen2.5:3b")
+    payload: dict[str, Any] = {
+        "model": model,
+        "prompt": prompt,
+        "format": schema,  # Ollama structured output
+        "stream": False,
+        "options": {"temperature": 0},
+    }
+    try:
+        result = _http_json(base + "/api/generate", payload, timeout=timeout)
+    except ExtractionError:
+        # Older Ollama builds may not accept a schema object for `format`.
+        payload["format"] = "json"
+        result = _http_json(base + "/api/generate", payload, timeout=timeout)
+    return str(result.get("response", ""))
