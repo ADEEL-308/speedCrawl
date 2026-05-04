@@ -113,3 +113,35 @@ def _call_ollama(prompt: str, schema: dict[str, Any], timeout: float) -> str:
         payload["format"] = "json"
         result = _http_json(base + "/api/generate", payload, timeout=timeout)
     return str(result.get("response", ""))
+
+
+def _call_openai_compatible(prompt: str, schema: dict[str, Any], timeout: float, *, opencode: bool = False) -> str:
+    if opencode:
+        base = os.environ.get("SPEEDCRAWL_OPENCODE_URL", "http://127.0.0.1:4096/v1").rstrip("/")
+        model = os.environ.get("SPEEDCRAWL_OPENCODE_MODEL", "")
+        key = os.environ.get("SPEEDCRAWL_OPENCODE_API_KEY", "")
+    else:
+        base = os.environ.get("SPEEDCRAWL_OPENAI_BASE_URL", "https://api.openai.com/v1").rstrip("/")
+        model = os.environ.get("SPEEDCRAWL_OPENAI_MODEL", "gpt-4o-mini")
+        key = os.environ.get("SPEEDCRAWL_OPENAI_API_KEY", "")
+    if not model:
+        raise ExtractionError(
+            "No model configured for this provider. Set SPEEDCRAWL_OPENCODE_MODEL "
+            "(or use Mode A, which needs no model)."
+        )
+    headers = {"Authorization": f"Bearer {key}"} if key else {}
+    result = _http_json(
+        base + "/chat/completions",
+        {
+            "model": model,
+            "messages": [{"role": "user", "content": prompt}],
+            "response_format": {"type": "json_object"},
+            "temperature": 0,
+        },
+        headers=headers,
+        timeout=timeout,
+    )
+    try:
+        return str(result["choices"][0]["message"]["content"])
+    except (KeyError, IndexError, TypeError) as exc:
+        raise ExtractionError(f"Unexpected provider response: {str(result)[:300]}") from exc
