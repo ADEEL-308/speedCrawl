@@ -145,3 +145,25 @@ def _call_openai_compatible(prompt: str, schema: dict[str, Any], timeout: float,
         return str(result["choices"][0]["message"]["content"])
     except (KeyError, IndexError, TypeError) as exc:
         raise ExtractionError(f"Unexpected provider response: {str(result)[:300]}") from exc
+
+
+def _call_anthropic(prompt: str, schema: dict[str, Any], timeout: float) -> str:
+    key = os.environ.get("SPEEDCRAWL_ANTHROPIC_API_KEY", "")
+    if not key:
+        raise ExtractionError("SPEEDCRAWL_ANTHROPIC_API_KEY is not set (or use Mode A, which needs no key).")
+    model = os.environ.get("SPEEDCRAWL_ANTHROPIC_MODEL", "claude-haiku-4-5")
+    result = _http_json(
+        "https://api.anthropic.com/v1/messages",
+        {
+            "model": model,
+            "max_tokens": 2048,
+            "system": "Return only valid JSON matching the user's schema. No prose, no markdown fences.",
+            "messages": [{"role": "user", "content": prompt}],
+        },
+        headers={"x-api-key": key, "anthropic-version": "2023-06-01"},
+        timeout=timeout,
+    )
+    try:
+        return "".join(block.get("text", "") for block in result["content"] if block.get("type") == "text")
+    except (KeyError, TypeError) as exc:
+        raise ExtractionError(f"Unexpected Anthropic response: {str(result)[:300]}") from exc
