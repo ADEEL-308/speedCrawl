@@ -167,3 +167,17 @@ def _call_anthropic(prompt: str, schema: dict[str, Any], timeout: float) -> str:
         return "".join(block.get("text", "") for block in result["content"] if block.get("type") == "text")
     except (KeyError, TypeError) as exc:
         raise ExtractionError(f"Unexpected Anthropic response: {str(result)[:300]}") from exc
+
+
+def call_llm(provider: str, prompt: str, schema: dict[str, Any], timeout: float = 60.0) -> str:
+    if provider == "none":
+        raise ExtractionError("Provider 'none' does not call an LLM; use Mode A.")
+    if provider == "ollama":
+        return _call_ollama(prompt, schema, timeout)
+    if provider == "opencode":
+        return _call_openai_compatible(prompt, schema, timeout, opencode=True)
+    if provider == "openai-compatible":
+        return _call_openai_compatible(prompt, schema, timeout)
+    if provider == "anthropic":
+        return _call_anthropic(prompt, schema, timeout)
+    raise ExtractionError(f"Unknown LLM provider {provider!r}")
