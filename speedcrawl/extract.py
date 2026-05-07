@@ -200,3 +200,68 @@ def parse_json_output(raw: str) -> dict[str, Any] | list[Any]:
         return json.loads(text)
     except ValueError as exc:
         raise ExtractionError(f"LLM output was not valid JSON: {text[:300]!r}") from exc
+
+
+def extract(
+    url: str,
+    schema: dict[str, Any] | str,
+    *,
+    instruction: str | None = None,
+    provider: str | None = None,
+    max_chars: int = DEFAULT_MAX_CHARS,
+    timeout: float = 60.0,
+    scrape_timeout: float = 20.0,
+    use_cache: bool = True,
+    render: bool = False,
+    render_wait_ms: int = 1500,
+    render_wait_until: str = "domcontentloaded",
+    render_scroll: bool = False,
+) -> ExtractionResponse:
+    """Scrape a URL and extract structured data.
+
+    provider='none' (default) -> Mode A: returns Markdown + schema + instruction so
+    the calling LLM can do the extraction itself, with no extra model or key.
+    Any other provider -> Mode B: calls that LLM and returns parsed JSON in `data`.
+    """
+    started = time.monotonic()
+    parsed_schema = normalize_schema(schema)
+    chosen = resolve_provider(provider)
+    page = scrape(
+        url,
+        timeout=scrape_timeout,
+        use_cache=use_cache,
+        render=render,
+        render_wait_ms=render_wait_ms,
+        render_wait_until=render_wait_until,
+        render_scroll=render_scroll,
+    )
+    markdown = page.markdown
+    truncated = len(markdown) > max_chars
+    if truncated:
+        markdown = markdown[:max_chars] + f"\n\n[...truncated, {len(page.markdown) - max_chars} chars omitted...]"
+
+    agent_instruction = (
+        "Return ONLY a valid JSON object matching the schema below, using information "
+        "from the Markdown. Do not invent facts. If a field is unknown, use null."
+    )
+    if instruction:
+        agent_instruction += " " + instruction
+
+    response = ExtractionResponse(
+        url=page.final_url,
+        mode="agent" if chosen == "none" else "llm",
+        provider=chosen,
+        schema=parsed_schema,
+        instruction=agent_instruction,
+        markdown=markdown,
+        word_count=page.word_count,
+    )
+
+    if chosen != "none":
+        prompt = build_prompt(parsed_schema, markdown, instruction)
+        raw = call_llm(chosen, prompt, parsed_schema, timeout=timeout)
+        response.raw_output = raw
+        response.data = parse_json_output(raw)
+
+    response.elapsed_ms = int((time.monotonic() - started) * 1000)
+    return response
