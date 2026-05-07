@@ -181,3 +181,22 @@ def call_llm(provider: str, prompt: str, schema: dict[str, Any], timeout: float 
     if provider == "anthropic":
         return _call_anthropic(prompt, schema, timeout)
     raise ExtractionError(f"Unknown LLM provider {provider!r}")
+
+
+def parse_json_output(raw: str) -> dict[str, Any] | list[Any]:
+    """Parse JSON from an LLM reply, tolerating markdown fences and extra prose."""
+    text = raw.strip()
+    if text.startswith("```"):
+        text = text.split("```", 2)[1]
+        if text.lstrip().startswith("json"):
+            text = text.lstrip()[4:]
+    starts = [i for i in (text.find("{"), text.find("[")) if i >= 0]
+    if starts:
+        text = text[min(starts):]
+    ends = [i for i in (text.rfind("}"), text.rfind("]")) if i >= 0]
+    if ends:
+        text = text[: max(ends) + 1]
+    try:
+        return json.loads(text)
+    except ValueError as exc:
+        raise ExtractionError(f"LLM output was not valid JSON: {text[:300]!r}") from exc
