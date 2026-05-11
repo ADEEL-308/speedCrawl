@@ -4,3 +4,5 @@ Used when a page needs JS execution before its content appears (SPAs, React,
 Vue, lazy-loaded articles). Falls back with a clear error if Playwright or the
 Chromium browser is not installed.
 """
+
+from __future__ import annotations
