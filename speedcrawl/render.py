@@ -8,3 +8,4 @@ Chromium browser is not installed.
 from __future__ import annotations
 
 import asyncio
+import threading
