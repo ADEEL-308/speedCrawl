@@ -12,3 +12,8 @@ import threading
 from dataclasses import dataclass
 
 from .errors import RenderError
+
+INSTALL_HINT = (
+    "JavaScript rendering needs Playwright. Install it with: "
+    "pip install -r requirements-js.txt && python -m playwright install chromium"
+)
