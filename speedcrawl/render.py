@@ -17,3 +17,10 @@ INSTALL_HINT = (
     "JavaScript rendering needs Playwright. Install it with: "
     "pip install -r requirements-js.txt && python -m playwright install chromium"
 )
+
+
+@dataclass
+class RenderedPage:
+    html: str
+    final_url: str
+    status_code: int = 200
