@@ -77,3 +77,52 @@ def _render_sync(
         if "Executable doesn't exist" in message or "playwright install" in message.lower():
             raise RenderError(INSTALL_HINT) from exc
         raise RenderError(f"Failed to render {url} with Playwright: {message[:400]}") from exc
+
+
+def render_page(
+    url: str,
+    *,
+    wait_until: str = "domcontentloaded",
+    extra_wait_ms: int = 1500,
+    scroll: bool = False,
+    timeout_ms: int = 30000,
+    user_agent: str | None = None,
+) -> RenderedPage:
+    """Public renderer. Safe to call from CLI, FastAPI or an async MCP server.
+
+    Playwright's sync API refuses to run in a thread that already has an asyncio
+    loop (MCP/FastAPI). In that case we run the browser in a fresh worker thread.
+    """
+    try:
+        asyncio.get_running_loop()
+    except RuntimeError:
+        return _render_sync(
+            url,
+            wait_until=wait_until,
+            extra_wait_ms=extra_wait_ms,
+            scroll=scroll,
+            timeout_ms=timeout_ms,
+            user_agent=user_agent,
+        )
+
+    outcome: dict[str, object] = {}
+
+    def worker() -> None:
+        try:
+            outcome["value"] = _render_sync(
+                url,
+                wait_until=wait_until,
+                extra_wait_ms=extra_wait_ms,
+                scroll=scroll,
+                timeout_ms=timeout_ms,
+                user_agent=user_agent,
+            )
+        except BaseException as exc:  # re-raised on the calling thread
+            outcome["error"] = exc
+
+    thread = threading.Thread(target=worker, daemon=True)
+    thread.start()
+    thread.join()
+    if "error" in outcome:
+        raise outcome["error"]  # type: ignore[misc]
+    return outcome["value"]  # type: ignore[return-value]
