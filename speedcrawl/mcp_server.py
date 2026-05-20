@@ -1,0 +1,5 @@
+"""MCP server exposing speedCrawl to any MCP-capable LLM client.
+
+Works with Claude Code, OpenCode, Cursor, VS Code, and other MCP clients.
+Run: python -m speedcrawl.mcp_server   (stdio transport)
+"""
