@@ -3,3 +3,5 @@
 Works with Claude Code, OpenCode, Cursor, VS Code, and other MCP clients.
 Run: python -m speedcrawl.mcp_server   (stdio transport)
 """
+
+from __future__ import annotations
