@@ -5,3 +5,5 @@ Run: python -m speedcrawl.mcp_server   (stdio transport)
 """
 
 from __future__ import annotations
+
+from typing import Any
