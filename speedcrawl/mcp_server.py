@@ -12,3 +12,4 @@ from mcp.server.fastmcp import FastMCP
 
 from .crawler import crawl
 from .errors import speedCrawlError
+from .extract import extract
