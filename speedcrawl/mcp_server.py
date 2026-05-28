@@ -14,3 +14,4 @@ from .crawler import crawl
 from .errors import speedCrawlError
 from .extract import extract
 from .scraper import scrape
+from .search import search
