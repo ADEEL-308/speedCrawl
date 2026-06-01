@@ -17,3 +17,11 @@ from .scraper import scrape
 from .search import search
 
 mcp = FastMCP("speedcrawl")
+
+
+def _call(fn: Any, **kwargs: Any) -> dict[str, Any]:
+    """Run a speedCrawl function and give MCP clients a readable error."""
+    try:
+        return fn(**kwargs)
+    except speedCrawlError as exc:
+        raise ValueError(str(exc)) from exc
