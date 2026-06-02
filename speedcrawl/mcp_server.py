@@ -61,3 +61,30 @@ def scrape_page(
         render_wait_until=render_wait_until,
         render_scroll=render_scroll,
     ).to_dict()
+
+
+@mcp.tool()
+def search_web(
+    query: str,
+    limit: int = 10,
+    provider: str = "auto",
+    scrape_results: bool = False,
+    engines: str = "google",
+) -> dict[str, Any]:
+    """Search the web and return titles, URLs and snippets.
+
+    Args:
+        query: Search terms.
+        limit: Number of results (1-50).
+        provider: 'auto' (local SearXNG then Bing), 'searxng', 'duckduckgo' or 'bing'.
+        scrape_results: Also attach full Markdown for the top results.
+        engines: SearXNG engine(s) to use; 'google' by default.
+    """
+    return _call(
+        search,
+        query=query,
+        limit=limit,
+        provider=provider,
+        scrape_results=scrape_results,
+        engines=engines,
+    ).to_dict()
