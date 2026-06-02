@@ -25,3 +25,39 @@ def _call(fn: Any, **kwargs: Any) -> dict[str, Any]:
         return fn(**kwargs)
     except speedCrawlError as exc:
         raise ValueError(str(exc)) from exc
+
+
+@mcp.tool()
+def scrape_page(
+    url: str,
+    raw: bool = False,
+    refresh: bool = False,
+    use_cache: bool = True,
+    render: bool = False,
+    render_wait_ms: int = 1500,
+    render_wait_until: str = "domcontentloaded",
+    render_scroll: bool = False,
+) -> dict[str, Any]:
+    """Fetch one URL and return clean, LLM-ready Markdown with metadata.
+
+    Args:
+        url: Web page URL (https:// added if omitted).
+        raw: Return raw HTML instead of clean Markdown.
+        refresh: Bypass the cache and fetch a fresh copy.
+        use_cache: Read/write the local SQLite cache.
+        render: Run JavaScript in headless Chromium (Playwright) before extraction.
+        render_wait_ms: Extra pause after load so JS can settle.
+        render_wait_until: 'domcontentloaded', 'load', 'networkidle' or 'commit'.
+        render_scroll: Scroll to the bottom to trigger lazy-loaded content.
+    """
+    return _call(
+        scrape,
+        url=url,
+        raw=raw,
+        refresh=refresh,
+        use_cache=use_cache,
+        render=render,
+        render_wait_ms=render_wait_ms,
+        render_wait_until=render_wait_until,
+        render_scroll=render_scroll,
+    ).to_dict()
