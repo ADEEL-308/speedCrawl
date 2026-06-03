@@ -88,3 +88,48 @@ def search_web(
         scrape_results=scrape_results,
         engines=engines,
     ).to_dict()
+
+
+@mcp.tool()
+def crawl_site(
+    url: str,
+    max_pages: int = 10,
+    depth: int = 1,
+    delay: float = 0.5,
+    include: str | None = None,
+    exclude: str | None = None,
+    allow_external: bool = False,
+    render: bool = False,
+    render_wait_ms: int = 1500,
+    render_wait_until: str = "domcontentloaded",
+    render_scroll: bool = False,
+) -> dict[str, Any]:
+    """Crawl a website and return Markdown for each visited page.
+
+    Args:
+        url: Starting URL.
+        max_pages: Maximum number of pages to scrape (1-200).
+        depth: Link levels to follow; 0 = start page only.
+        delay: Seconds to pause between pages (politeness).
+        include: Regex; only matching URLs are followed.
+        exclude: Regex; matching URLs are skipped.
+        allow_external: Follow links to other domains when true.
+        render: Run JavaScript on each page with Playwright/Chromium.
+        render_wait_ms: Extra pause after load.
+        render_wait_until: 'domcontentloaded', 'load', 'networkidle' or 'commit'.
+        render_scroll: Scroll to trigger lazy-loaded content.
+    """
+    return _call(
+        crawl,
+        url=url,
+        max_pages=max_pages,
+        max_depth=depth,
+        delay=delay,
+        include=include,
+        exclude=exclude,
+        allow_external=allow_external,
+        render=render,
+        render_wait_ms=render_wait_ms,
+        render_wait_until=render_wait_until,
+        render_scroll=render_scroll,
+    ).to_dict()
