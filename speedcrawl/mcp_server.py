@@ -133,3 +133,48 @@ def crawl_site(
         render_wait_until=render_wait_until,
         render_scroll=render_scroll,
     ).to_dict()
+
+
+@mcp.tool()
+def extract_data(
+    url: str,
+    schema: dict[str, Any],
+    instruction: str | None = None,
+    provider: str | None = None,
+    render: bool = False,
+    render_wait_ms: int = 1500,
+    render_wait_until: str = "domcontentloaded",
+    render_scroll: bool = False,
+) -> dict[str, Any]:
+    """Extract structured JSON from a web page.
+
+    IMPORTANT (default mode 'none'): the returned payload contains 'markdown',
+    'schema' and 'instruction'. YOU (the calling LLM) must produce the final JSON
+    object from that Markdown, matching the schema, and return it to the user.
+    No external model or API key is needed.
+
+    If the user has configured an LLM provider (ollama/opencode/openai-compatible/
+    anthropic) via SPEEDCRAWL_LLM_PROVIDER or the provider argument, this tool calls
+    that model and returns the parsed JSON directly in the 'data' field.
+
+    Args:
+        url: Page URL to extract from.
+        schema: JSON Schema describing the desired output object.
+        instruction: Optional extra extraction instruction.
+        provider: Optional LLM provider; omit to use the configured default ('none').
+        render: Run JavaScript before extraction (Playwright).
+        render_wait_ms: Extra pause after load.
+        render_wait_until: 'domcontentloaded', 'load', 'networkidle' or 'commit'.
+        render_scroll: Scroll to trigger lazy-loaded content.
+    """
+    return _call(
+        extract,
+        url=url,
+        schema=schema,
+        instruction=instruction,
+        provider=provider,
+        render=render,
+        render_wait_ms=render_wait_ms,
+        render_wait_until=render_wait_until,
+        render_scroll=render_scroll,
+    ).to_dict()
