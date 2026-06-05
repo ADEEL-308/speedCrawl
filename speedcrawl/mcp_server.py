@@ -178,3 +178,7 @@ def extract_data(
         render_wait_until=render_wait_until,
         render_scroll=render_scroll,
     ).to_dict()
+
+
+def main() -> None:
+    mcp.run(transport="stdio")
