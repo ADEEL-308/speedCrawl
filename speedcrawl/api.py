@@ -1,3 +1,5 @@
 """Optional FastAPI layer: Firecrawl-style `/scrape` endpoint, running locally."""
 
 from __future__ import annotations
+
+from typing import Any
