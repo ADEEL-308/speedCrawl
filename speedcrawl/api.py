@@ -8,3 +8,4 @@ from fastapi import FastAPI, HTTPException, Query
 from pydantic import BaseModel, ConfigDict, Field
 
 from . import __version__
+from .crawler import crawl
