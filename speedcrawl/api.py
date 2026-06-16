@@ -9,3 +9,4 @@ from pydantic import BaseModel, ConfigDict, Field
 
 from . import __version__
 from .crawler import crawl
+from .errors import ExtractionError, FetchError, speedCrawlError, RenderError, RobotsDenied
