@@ -11,3 +11,4 @@ from . import __version__
 from .crawler import crawl
 from .errors import ExtractionError, FetchError, speedCrawlError, RenderError, RobotsDenied
 from .extract import extract
+from .scraper import scrape
