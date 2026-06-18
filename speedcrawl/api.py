@@ -12,3 +12,4 @@ from .crawler import crawl
 from .errors import ExtractionError, FetchError, speedCrawlError, RenderError, RobotsDenied
 from .extract import extract
 from .scraper import scrape
+from .search import search
