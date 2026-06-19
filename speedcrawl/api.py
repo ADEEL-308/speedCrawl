@@ -13,3 +13,9 @@ from .errors import ExtractionError, FetchError, speedCrawlError, RenderError, R
 from .extract import extract
 from .scraper import scrape
 from .search import search
+
+app = FastAPI(
+    title="speedCrawl",
+    version=__version__,
+    description="Free, local URL -> Markdown scraper. No API key, no cloud.",
+)
