@@ -19,3 +19,19 @@ app = FastAPI(
     version=__version__,
     description="Free, local URL -> Markdown scraper. No API key, no cloud.",
 )
+
+
+class ExtractRequest(BaseModel):
+    model_config = ConfigDict(populate_by_name=True)
+
+    url: str = Field(..., description="URL to extract from")
+    json_schema: dict[str, Any] = Field(..., alias="schema", description="JSON Schema describing the output")
+    instruction: str | None = None
+    provider: str | None = Field(None, description="none | ollama | opencode | openai-compatible | anthropic")
+    max_chars: int = Field(12000, ge=500, le=200000)
+    timeout: float = Field(60.0, gt=0, le=600)
+    use_cache: bool = True
+    render: bool = False
+    render_wait_ms: int = Field(1500, ge=0, le=30000)
+    render_wait_until: str = "domcontentloaded"
+    render_scroll: bool = False
