@@ -35,3 +35,15 @@ class ExtractRequest(BaseModel):
     render_wait_ms: int = Field(1500, ge=0, le=30000)
     render_wait_until: str = "domcontentloaded"
     render_scroll: bool = False
+
+
+class SearchRequest(BaseModel):
+    query: str = Field(..., description="Search query")
+    limit: int = Field(10, ge=1, le=50)
+    provider: str = Field("auto", description="auto | searxng | duckduckgo | bing")
+    searxng_url: str | None = None
+    engines: str | None = Field(None, description="SearXNG engine(s), default 'google'")
+    timeout: float = Field(10.0, gt=0, le=120)
+    use_cache: bool = True
+    scrape_results: bool = False
+    scrape_limit: int = Field(3, ge=0, le=10)
