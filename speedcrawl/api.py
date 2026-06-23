@@ -47,3 +47,21 @@ class SearchRequest(BaseModel):
     use_cache: bool = True
     scrape_results: bool = False
     scrape_limit: int = Field(3, ge=0, le=10)
+
+
+class CrawlRequest(BaseModel):
+    url: str = Field(..., description="Starting URL")
+    max_pages: int = Field(10, ge=1, le=200)
+    max_depth: int = Field(1, ge=0, le=10)
+    delay: float = Field(0.5, ge=0, le=30)
+    include: str | None = None
+    exclude: str | None = None
+    allow_external: bool = False
+    check_robots: bool = False
+    raw: bool = False
+    timeout: float = Field(20.0, gt=0, le=120)
+    use_cache: bool = True
+    render: bool = False
+    render_wait_ms: int = Field(1500, ge=0, le=30000)
+    render_wait_until: str = "domcontentloaded"
+    render_scroll: bool = False
