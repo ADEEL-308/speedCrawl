@@ -65,3 +65,17 @@ class CrawlRequest(BaseModel):
     render_wait_ms: int = Field(1500, ge=0, le=30000)
     render_wait_until: str = "domcontentloaded"
     render_scroll: bool = False
+
+
+class ScrapeRequest(BaseModel):
+    url: str = Field(..., description="URL to scrape")
+    timeout: float = Field(20.0, gt=0, le=300)
+    raw: bool = False
+    use_cache: bool = True
+    refresh: bool = False
+    check_robots: bool = False
+    cache_ttl: float = 86400.0
+    render: bool = False
+    render_wait_ms: int = Field(1500, ge=0, le=30000)
+    render_wait_until: str = "domcontentloaded"
+    render_scroll: bool = False
