@@ -79,3 +79,15 @@ class ScrapeRequest(BaseModel):
     render_wait_ms: int = Field(1500, ge=0, le=30000)
     render_wait_until: str = "domcontentloaded"
     render_scroll: bool = False
+
+
+def _respond(fn: Any, kwargs: dict[str, Any]) -> dict[str, Any]:
+    try:
+        result = fn(**kwargs)
+    except (ValueError, RobotsDenied, ExtractionError, RenderError) as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
+    except FetchError as exc:
+        raise HTTPException(status_code=502, detail=str(exc)) from exc
+    except speedCrawlError as exc:
+        raise HTTPException(status_code=500, detail=str(exc)) from exc
+    return {"success": True, "data": result.to_dict()}
