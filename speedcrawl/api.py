@@ -95,3 +95,8 @@ def _respond(fn: Any, kwargs: dict[str, Any]) -> dict[str, Any]:
 
 def _run(**kwargs: Any) -> dict[str, Any]:
     return _respond(scrape, kwargs)
+
+
+@app.get("/health")
+def health() -> dict[str, str]:
+    return {"status": "ok", "version": __version__}
