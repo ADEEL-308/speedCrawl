@@ -91,3 +91,7 @@ def _respond(fn: Any, kwargs: dict[str, Any]) -> dict[str, Any]:
     except speedCrawlError as exc:
         raise HTTPException(status_code=500, detail=str(exc)) from exc
     return {"success": True, "data": result.to_dict()}
+
+
+def _run(**kwargs: Any) -> dict[str, Any]:
+    return _respond(scrape, kwargs)
