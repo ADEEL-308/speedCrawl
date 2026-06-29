@@ -100,3 +100,21 @@ def _run(**kwargs: Any) -> dict[str, Any]:
 @app.get("/health")
 def health() -> dict[str, str]:
     return {"status": "ok", "version": __version__}
+
+
+@app.post("/scrape")
+def scrape_page(req: ScrapeRequest) -> dict[str, Any]:
+    """Scrape one page. Body: {"url": "https://..."}, optional flags."""
+    return _run(
+        url=req.url,
+        timeout=req.timeout,
+        raw=req.raw,
+        use_cache=req.use_cache,
+        refresh=req.refresh,
+        check_robots=req.check_robots,
+        cache_ttl=req.cache_ttl,
+        render=req.render,
+        render_wait_ms=req.render_wait_ms,
+        render_wait_until=req.render_wait_until,
+        render_scroll=req.render_scroll,
+    )
