@@ -118,3 +118,31 @@ def scrape_page(req: ScrapeRequest) -> dict[str, Any]:
         render_wait_until=req.render_wait_until,
         render_scroll=req.render_scroll,
     )
+
+
+@app.get("/scrape")
+def scrape_page_get(
+    url: str = Query(..., description="URL to scrape"),
+    timeout: float = Query(20.0, gt=0, le=300),
+    raw: bool = False,
+    use_cache: bool = True,
+    refresh: bool = False,
+    check_robots: bool = False,
+    render: bool = False,
+    render_wait_ms: int = Query(1500, ge=0, le=30000),
+    render_wait_until: str = "domcontentloaded",
+    render_scroll: bool = False,
+) -> dict[str, Any]:
+    """Same as POST, convenient for curl/browser testing."""
+    return _run(
+        url=url,
+        timeout=timeout,
+        raw=raw,
+        use_cache=use_cache,
+        refresh=refresh,
+        check_robots=check_robots,
+        render=render,
+        render_wait_ms=render_wait_ms,
+        render_wait_until=render_wait_until,
+        render_scroll=render_scroll,
+    )
