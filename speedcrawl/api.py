@@ -146,3 +146,22 @@ def scrape_page_get(
         render_wait_until=render_wait_until,
         render_scroll=render_scroll,
     )
+
+
+@app.post("/search")
+def search_page(req: SearchRequest) -> dict[str, Any]:
+    """Search the web. auto = local SearXNG first, Bing as fallback."""
+    return _respond(
+        search,
+        {
+            "query": req.query,
+            "limit": req.limit,
+            "provider": req.provider,
+            "searxng_url": req.searxng_url,
+            "engines": req.engines,
+            "timeout": req.timeout,
+            "use_cache": req.use_cache,
+            "scrape_results": req.scrape_results,
+            "scrape_limit": req.scrape_limit,
+        },
+    )
