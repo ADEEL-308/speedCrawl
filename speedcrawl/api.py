@@ -165,3 +165,23 @@ def search_page(req: SearchRequest) -> dict[str, Any]:
             "scrape_limit": req.scrape_limit,
         },
     )
+
+
+@app.get("/search")
+def search_page_get(
+    query: str = Query(..., description="Search query"),
+    limit: int = Query(10, ge=1, le=50),
+    provider: str = "auto",
+    scrape_results: bool = False,
+    engines: str | None = None,
+) -> dict[str, Any]:
+    return _respond(
+        search,
+        {
+            "query": query,
+            "limit": limit,
+            "provider": provider,
+            "scrape_results": scrape_results,
+            "engines": engines,
+        },
+    )
