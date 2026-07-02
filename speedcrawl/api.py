@@ -185,3 +185,9 @@ def search_page_get(
             "engines": engines,
         },
     )
+
+
+@app.post("/crawl")
+def crawl_site(req: CrawlRequest) -> dict[str, Any]:
+    """Crawl a domain, returning Markdown for each visited page."""
+    return _respond(crawl, req.model_dump())
