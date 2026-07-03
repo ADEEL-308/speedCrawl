@@ -191,3 +191,27 @@ def search_page_get(
 def crawl_site(req: CrawlRequest) -> dict[str, Any]:
     """Crawl a domain, returning Markdown for each visited page."""
     return _respond(crawl, req.model_dump())
+
+
+@app.get("/crawl")
+def crawl_site_get(
+    url: str = Query(..., description="Starting URL"),
+    max_pages: int = Query(10, ge=1, le=200),
+    depth: int = Query(1, ge=0, le=10),
+    render: bool = False,
+    render_wait_ms: int = Query(1500, ge=0, le=30000),
+    render_wait_until: str = "domcontentloaded",
+    render_scroll: bool = False,
+) -> dict[str, Any]:
+    return _respond(
+        crawl,
+        {
+            "url": url,
+            "max_pages": max_pages,
+            "max_depth": depth,
+            "render": render,
+            "render_wait_ms": render_wait_ms,
+            "render_wait_until": render_wait_until,
+            "render_scroll": render_scroll,
+        },
+    )
