@@ -215,3 +215,9 @@ def crawl_site_get(
             "render_scroll": render_scroll,
         },
     )
+
+
+@app.post("/extract")
+def extract_data(req: ExtractRequest) -> dict[str, Any]:
+    """Structured extraction. Default mode 'none' needs no LLM or API key."""
+    return _respond(extract, req.model_dump(by_alias=True))
