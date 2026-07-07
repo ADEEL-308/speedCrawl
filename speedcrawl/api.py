@@ -221,3 +221,21 @@ def crawl_site_get(
 def extract_data(req: ExtractRequest) -> dict[str, Any]:
     """Structured extraction. Default mode 'none' needs no LLM or API key."""
     return _respond(extract, req.model_dump(by_alias=True))
+
+
+@app.get("/extract")
+def extract_data_get(
+    url: str = Query(..., description="URL to extract from"),
+    schema: str = Query(..., description="JSON Schema as a JSON string"),
+    instruction: str | None = None,
+    provider: str | None = None,
+) -> dict[str, Any]:
+    return _respond(
+        extract,
+        {
+            "url": url,
+            "schema": schema,
+            "instruction": instruction,
+            "provider": provider,
+        },
+    )
