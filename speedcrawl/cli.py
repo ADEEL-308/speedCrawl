@@ -10,3 +10,4 @@ from pathlib import Path
 
 from . import __version__
 from .cache import default_cache_path
+from .errors import speedCrawlError
