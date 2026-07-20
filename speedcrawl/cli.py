@@ -12,3 +12,101 @@ from . import __version__
 from .cache import default_cache_path
 from .errors import speedCrawlError
 from .scraper import DEFAULT_USER_AGENT, scrape
+
+
+def build_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(
+        prog="speedcrawl",
+        description="speedCrawl - scrape a URL into clean, LLM-ready Markdown (100% local, no API key).",
+    )
+    parser.add_argument("-V", "--version", action="version", version=f"speedcrawl {__version__}")
+    sub = parser.add_subparsers(dest="command")
+
+    p_scrape = sub.add_parser("scrape", help="scrape one URL")
+    p_scrape.add_argument("url", help="URL to scrape (https:// added if omitted)")
+    p_scrape.add_argument("-o", "--output", type=Path, help="write result to a file")
+    p_scrape.add_argument("--json", action="store_true", help="print full JSON result instead of Markdown")
+    p_scrape.add_argument("--no-cache", action="store_true", help="do not read or write the cache")
+    p_scrape.add_argument("--refresh", action="store_true", help="ignore cached copy, fetch fresh")
+    p_scrape.add_argument("--raw", action="store_true", help="keep raw HTML instead of clean Markdown")
+    p_scrape.add_argument("--robots", action="store_true", help="honour robots.txt")
+    p_scrape.add_argument("--timeout", type=float, default=20.0, help="request timeout in seconds")
+    p_scrape.add_argument("--ua", default=DEFAULT_USER_AGENT, help="custom User-Agent")
+    p_scrape.add_argument("--js", action="store_true", help="render JavaScript with Playwright/Chromium")
+    p_scrape.add_argument("--wait-ms", type=int, default=1500, help="extra wait after JS page load")
+    p_scrape.add_argument(
+        "--wait-until", default="domcontentloaded",
+        choices=["load", "domcontentloaded", "networkidle", "commit"],
+    )
+    p_scrape.add_argument("--scroll", action="store_true", help="scroll to trigger lazy-loaded content")
+
+    p_search = sub.add_parser("search", help="search the web (SearXNG local, Bing fallback)")
+    p_search.add_argument("query", help="search query")
+    p_search.add_argument("-n", "--limit", type=int, default=10, help="number of results (default: 10)")
+    p_search.add_argument(
+        "--provider", choices=["auto", "searxng", "duckduckgo", "bing"], default="auto"
+    )
+    p_search.add_argument("--searxng-url", default=None, help="SearXNG base URL (default: http://127.0.0.1:8080)")
+    p_search.add_argument("--engines", default=None, help="SearXNG engine(s), e.g. google (default: google)")
+    p_search.add_argument("--scrape", action="store_true", help="attach full Markdown for the top results")
+    p_search.add_argument("--scrape-limit", type=int, default=3, help="how many results to scrape")
+    p_search.add_argument("--json", action="store_true", help="print full JSON result")
+    p_search.add_argument("-o", "--output", type=Path, help="write result to a file")
+    p_search.add_argument("--no-cache", action="store_true")
+    p_search.add_argument("--timeout", type=float, default=10.0)
+
+    p_crawl = sub.add_parser("crawl", help="crawl pages on the same domain")
+    p_crawl.add_argument("url", help="starting URL")
+    p_crawl.add_argument("--max-pages", type=int, default=10)
+    p_crawl.add_argument("--depth", type=int, default=1, help="how many link levels to follow")
+    p_crawl.add_argument("--delay", type=float, default=0.5, help="seconds between requests")
+    p_crawl.add_argument("--include", default=None, help="regex for URLs to include")
+    p_crawl.add_argument("--exclude", default=None, help="regex for URLs to skip")
+    p_crawl.add_argument("--external", action="store_true", help="allow other domains")
+    p_crawl.add_argument("--robots", action="store_true", help="honour robots.txt")
+    p_crawl.add_argument("--raw", action="store_true", help="keep raw HTML instead of Markdown")
+    p_crawl.add_argument("--json", action="store_true", help="print full JSON result")
+    p_crawl.add_argument("-o", "--output", type=Path, help="write result to a file")
+    p_crawl.add_argument("--out-dir", type=Path, help="save each page as <index>.md in this directory")
+    p_crawl.add_argument("--no-cache", action="store_true")
+    p_crawl.add_argument("--timeout", type=float, default=20.0)
+    p_crawl.add_argument("--js", action="store_true", help="render JavaScript with Playwright/Chromium")
+    p_crawl.add_argument("--wait-ms", type=int, default=1500)
+    p_crawl.add_argument(
+        "--wait-until", default="domcontentloaded",
+        choices=["load", "domcontentloaded", "networkidle", "commit"],
+    )
+    p_crawl.add_argument("--scroll", action="store_true")
+
+    p_extract = sub.add_parser(
+        "extract", help="structured extraction (no LLM by default: calling agent does it)"
+    )
+    p_extract.add_argument("url", help="URL to extract from")
+    p_extract.add_argument("--schema", required=True, help="JSON schema, inline or path to a .json file")
+    p_extract.add_argument("--instruction", default=None, help="extra instruction for the extraction")
+    p_extract.add_argument(
+        "--provider", choices=["none", "ollama", "opencode", "openai-compatible", "anthropic"],
+        default=None, help="LLM provider for Mode B (default: none = Mode A)",
+    )
+    p_extract.add_argument("--model", default=None, help="model name for the chosen provider")
+    p_extract.add_argument("-o", "--output", type=Path, help="write JSON to a file")
+    p_extract.add_argument("--no-cache", action="store_true")
+    p_extract.add_argument("--timeout", type=float, default=60.0)
+    p_extract.add_argument("--js", action="store_true", help="render JavaScript before extracting")
+    p_extract.add_argument("--wait-ms", type=int, default=1500)
+    p_extract.add_argument(
+        "--wait-until", default="domcontentloaded",
+        choices=["load", "domcontentloaded", "networkidle", "commit"],
+    )
+    p_extract.add_argument("--scroll", action="store_true")
+
+    p_cache = sub.add_parser("cache", help="manage the local cache")
+    cache_sub = p_cache.add_subparsers(dest="cache_command")
+    cache_sub.add_parser("clear", help="delete all cached pages")
+    cache_sub.add_parser("path", help="show the cache database path")
+
+    p_serve = sub.add_parser("serve", help="run the local HTTP API (FastAPI)")
+    p_serve.add_argument("--host", default="127.0.0.1")
+    p_serve.add_argument("--port", type=int, default=8765)
+
+    return parser
