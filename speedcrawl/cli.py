@@ -110,3 +110,31 @@ def build_parser() -> argparse.ArgumentParser:
     p_serve.add_argument("--port", type=int, default=8765)
 
     return parser
+
+
+def _cmd_scrape(args: argparse.Namespace) -> int:
+    result = scrape(
+        args.url,
+        timeout=args.timeout,
+        use_cache=not args.no_cache,
+        refresh=args.refresh,
+        raw=args.raw,
+        check_robots=args.robots,
+        user_agent=args.ua,
+        render=args.js,
+        render_wait_ms=args.wait_ms,
+        render_wait_until=args.wait_until,
+        render_scroll=args.scroll,
+    )
+    content = json.dumps(result.to_dict(), indent=2, ensure_ascii=False) if args.json else result.markdown
+    if args.output:
+        args.output.parent.mkdir(parents=True, exist_ok=True)
+        args.output.write_text(content, encoding="utf-8")
+        print(
+            f"Saved {result.final_url} -> {args.output} "
+            f"({result.word_count} words, {result.elapsed_ms} ms, cache={result.from_cache})",
+            file=sys.stderr,
+        )
+    else:
+        print(content)
+    return 0
