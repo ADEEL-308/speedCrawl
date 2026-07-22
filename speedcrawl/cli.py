@@ -138,3 +138,39 @@ def _cmd_scrape(args: argparse.Namespace) -> int:
     else:
         print(content)
     return 0
+
+
+def _cmd_search(args: argparse.Namespace) -> int:
+    from .search import search
+
+    response = search(
+        args.query,
+        limit=args.limit,
+        provider=args.provider,
+        searxng_url=args.searxng_url,
+        engines=args.engines,
+        timeout=args.timeout,
+        use_cache=not args.no_cache,
+        scrape_results=args.scrape,
+        scrape_limit=args.scrape_limit,
+    )
+    if args.json:
+        content = json.dumps(response.to_dict(), indent=2, ensure_ascii=False)
+    else:
+        lines = [
+            f"Query: {response.query}  |  engine: {response.provider}  |  "
+            f"{response.result_count} result(s)  |  {response.elapsed_ms} ms"
+            + ("  [cached]" if response.from_cache else ""),
+            "",
+        ]
+        for i, hit in enumerate(response.results, 1):
+            lines.append(f"{i}. {hit['title']}")
+            lines.append(f"   {hit['url']}")
+            if hit.get("snippet"):
+                lines.append(f"   {hit['snippet']}")
+            if hit.get("markdown") is not None:
+                lines.append(f"   markdown: {len(hit['markdown'])} chars")
+            lines.append("")
+        content = "\n".join(lines)
+    _emit(content, args.output, response.provider)
+    return 0
