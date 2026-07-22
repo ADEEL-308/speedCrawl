@@ -174,3 +174,43 @@ def _cmd_search(args: argparse.Namespace) -> int:
         content = "\n".join(lines)
     _emit(content, args.output, response.provider)
     return 0
+
+
+def _cmd_crawl(args: argparse.Namespace) -> int:
+    from .crawler import crawl
+
+    response = crawl(
+        args.url,
+        max_pages=args.max_pages,
+        max_depth=args.depth,
+        delay=args.delay,
+        include=args.include,
+        exclude=args.exclude,
+        allow_external=args.external,
+        check_robots=args.robots,
+        raw=args.raw,
+        timeout=args.timeout,
+        use_cache=not args.no_cache,
+        output_dir=str(args.out_dir) if args.out_dir else None,
+        render=args.js,
+        render_wait_ms=args.wait_ms,
+        render_wait_until=args.wait_until,
+        render_scroll=args.scroll,
+    )
+    if args.json:
+        content = json.dumps(response.to_dict(), indent=2, ensure_ascii=False)
+    else:
+        lines = [
+            f"Crawl: {response.start_url}  |  {response.pages_crawled} page(s)  |  "
+            f"{response.errors} error(s)  |  {response.elapsed_ms} ms",
+            "",
+        ]
+        for page in response.pages:
+            lines.append(f"- [{page['depth']}] {page['url']}  ({page['word_count']} words)")
+            if page.get("title"):
+                lines.append(f"    {page['title']}")
+        lines.append("")
+        lines.append(f"Output directory: {response.output_dir}" if response.output_dir else "")
+        content = "\n".join(lines)
+    _emit(content, args.output, "crawl")
+    return 0
