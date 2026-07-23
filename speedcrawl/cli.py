@@ -214,3 +214,12 @@ def _cmd_crawl(args: argparse.Namespace) -> int:
         content = "\n".join(lines)
     _emit(content, args.output, "crawl")
     return 0
+
+
+def _emit(content: str, output: Path | None, label: str) -> None:
+    if output:
+        output.parent.mkdir(parents=True, exist_ok=True)
+        output.write_text(content, encoding="utf-8")
+        print(f"Saved {label} result -> {output}", file=sys.stderr)
+    else:
+        print(content)
