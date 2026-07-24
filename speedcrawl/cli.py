@@ -223,3 +223,40 @@ def _emit(content: str, output: Path | None, label: str) -> None:
         print(f"Saved {label} result -> {output}", file=sys.stderr)
     else:
         print(content)
+
+
+def _cmd_extract(args: argparse.Namespace) -> int:
+    from .extract import extract
+
+    schema_value = args.schema
+    schema_file = Path(schema_value).expanduser()
+    if schema_file.is_file():
+        schema_value = schema_file.read_text(encoding="utf-8")
+
+    provider = args.provider
+    if args.model:
+        model_env = {
+            "ollama": "SPEEDCRAWL_OLLAMA_MODEL",
+            "opencode": "SPEEDCRAWL_OPENCODE_MODEL",
+            "openai-compatible": "SPEEDCRAWL_OPENAI_MODEL",
+            "anthropic": "SPEEDCRAWL_ANTHROPIC_MODEL",
+        }
+        key = model_env.get(provider or os.environ.get("SPEEDCRAWL_LLM_PROVIDER", "none"))
+        if key:
+            os.environ[key] = args.model
+
+    response = extract(
+        args.url,
+        schema_value,
+        instruction=args.instruction,
+        provider=provider,
+        timeout=args.timeout,
+        use_cache=not args.no_cache,
+        render=args.js,
+        render_wait_ms=args.wait_ms,
+        render_wait_until=args.wait_until,
+        render_scroll=args.scroll,
+    )
+    content = json.dumps(response.to_dict(), indent=2, ensure_ascii=False)
+    _emit(content, args.output, "extract")
+    return 0
