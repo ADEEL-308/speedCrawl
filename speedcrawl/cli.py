@@ -274,3 +274,15 @@ def _cmd_cache(args: argparse.Namespace) -> int:
         return 0
     print("Usage: speedcrawl cache {clear|path}", file=sys.stderr)
     return 2
+
+
+def _cmd_serve(args: argparse.Namespace) -> int:
+    try:
+        import uvicorn
+    except ImportError:
+        print("uvicorn is not installed. Run: pip install -r requirements.txt", file=sys.stderr)
+        return 2
+    from .api import app
+
+    uvicorn.run(app, host=args.host, port=args.port, log_level="info")
+    return 0
