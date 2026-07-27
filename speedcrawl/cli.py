@@ -260,3 +260,17 @@ def _cmd_extract(args: argparse.Namespace) -> int:
     content = json.dumps(response.to_dict(), indent=2, ensure_ascii=False)
     _emit(content, args.output, "extract")
     return 0
+
+
+def _cmd_cache(args: argparse.Namespace) -> int:
+    from .cache import Cache
+
+    if args.cache_command == "path":
+        print(default_cache_path())
+        return 0
+    if args.cache_command == "clear":
+        removed = Cache().clear()
+        print(f"Cleared {removed} cached page(s).")
+        return 0
+    print("Usage: speedcrawl cache {clear|path}", file=sys.stderr)
+    return 2
