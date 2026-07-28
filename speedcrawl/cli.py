@@ -286,3 +286,27 @@ def _cmd_serve(args: argparse.Namespace) -> int:
 
     uvicorn.run(app, host=args.host, port=args.port, log_level="info")
     return 0
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = build_parser()
+    args = parser.parse_args(argv)
+    if not args.command:
+        parser.print_help()
+        return 2
+
+    handlers = {
+        "scrape": _cmd_scrape,
+        "search": _cmd_search,
+        "crawl": _cmd_crawl,
+        "extract": _cmd_extract,
+        "cache": _cmd_cache,
+        "serve": _cmd_serve,
+    }
+    try:
+        return handlers[args.command](args)
+    except (speedCrawlError, ValueError) as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 1
+    except KeyboardInterrupt:
+        return 130
