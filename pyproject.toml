@@ -1,0 +1,66 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "speedcrawl"
+version = "1.0.0"
+description = "Free, local, open-source web scraper, search engine and crawler for AI agents: URL to Markdown, SearXNG/Bing search, structured JSON extraction and an MCP server, with no API key."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Adeel Ahmad" }]
+keywords = [
+    "web scraping",
+    "web crawler",
+    "search engine",
+    "searxng",
+    "markdown",
+    "llm",
+    "mcp",
+    "mcp server",
+    "data extraction",
+    "playwright",
+    "firecrawl alternative",
+    "web research",
+    "self-hosted",
+    "no api key",
+]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Internet :: WWW/HTTP :: Indexing/Search",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Text Processing :: Markup :: Markdown",
+]
+dependencies = [
+    "requests>=2.32,<3",
+    "trafilatura>=2.0,<3",
+    "beautifulsoup4>=4.13,<5",
+    "fastapi>=0.115,<1",
+    "uvicorn>=0.34,<1",
+]
+
+[project.optional-dependencies]
+js = ["playwright>=1.49,<2"]
+mcp = ["mcp>=1.0,<2"]
+
+[project.scripts]
+speedcrawl = "speedcrawl.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/ADEEL-308/speedCrawl"
+Repository = "https://github.com/ADEEL-308/speedCrawl"
+Issues = "https://github.com/ADEEL-308/speedCrawl/issues"
+
+[tool.setuptools.packages.find]
+include = ["speedcrawl*"]
