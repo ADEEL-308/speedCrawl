@@ -1,0 +1,8 @@
+# Core (scrape + CLI)
+requests>=2.32,<3
+trafilatura>=2.0,<3
+beautifulsoup4>=4.13,<5
+
+# HTTP API (optional, for `speedcrawl serve`)
+fastapi>=0.115,<1
+uvicorn>=0.34,<1
