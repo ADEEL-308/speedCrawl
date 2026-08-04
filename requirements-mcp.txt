@@ -1,0 +1,2 @@
+# Optional: MCP server for Claude Code, OpenCode, Cursor, VS Code, etc.
+mcp>=1.0,<2
