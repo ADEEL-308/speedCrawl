@@ -1,1 +1,3 @@
 """Offline unit tests - no network calls."""
+
+from __future__ import annotations
