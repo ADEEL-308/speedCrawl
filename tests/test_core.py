@@ -11,3 +11,4 @@ from tempfile import TemporaryDirectory
 from unittest.mock import MagicMock, patch
 
 from speedcrawl.cache import Cache
+from speedcrawl.errors import FetchError, RobotsDenied
