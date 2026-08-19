@@ -12,3 +12,4 @@ from unittest.mock import MagicMock, patch
 
 from speedcrawl.cache import Cache
 from speedcrawl.errors import FetchError, RobotsDenied
+from speedcrawl.scraper import extract, normalize_url, scrape
