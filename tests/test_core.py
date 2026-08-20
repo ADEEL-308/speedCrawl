@@ -36,3 +36,13 @@ SAMPLE_HTML = """
   </article>
 </body></html>
 """
+
+
+def fake_response(status: int = 200, html: str = SAMPLE_HTML, url: str = "https://example.com/article"):
+    resp = MagicMock()
+    resp.status_code = status
+    resp.text = html
+    resp.url = url
+    resp.headers = {"Content-Type": "text/html; charset=utf-8"}
+    resp.encoding = "utf-8"
+    return resp
