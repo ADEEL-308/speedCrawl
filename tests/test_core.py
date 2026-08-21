@@ -46,3 +46,16 @@ def fake_response(status: int = 200, html: str = SAMPLE_HTML, url: str = "https:
     resp.headers = {"Content-Type": "text/html; charset=utf-8"}
     resp.encoding = "utf-8"
     return resp
+
+
+class NormalizeUrlTests(unittest.TestCase):
+    def test_adds_scheme(self):
+        self.assertEqual(normalize_url("example.com/a"), "https://example.com/a")
+
+    def test_rejects_bad_url(self):
+        with self.assertRaises(ValueError):
+            normalize_url("ftp://example.com")
+
+    def test_rejects_empty(self):
+        with self.assertRaises(ValueError):
+            normalize_url("   ")
