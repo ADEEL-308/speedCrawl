@@ -59,3 +59,23 @@ class NormalizeUrlTests(unittest.TestCase):
     def test_rejects_empty(self):
         with self.assertRaises(ValueError):
             normalize_url("   ")
+
+
+class ExtractTests(unittest.TestCase):
+    def test_clean_markdown(self):
+        md, text, meta = extract(SAMPLE_HTML, "https://example.com/article")
+        self.assertIn("speedCrawl Test Article", md)
+        self.assertIn("Why local scraping matters", md)
+        self.assertIn("[link](https://example.com)", md)
+        self.assertIn("privacy", text)
+        self.assertEqual(meta["title"], "speedCrawl Test Article")
+        self.assertEqual(meta["description"], "A test description for the article.")
+
+    def test_raw_keeps_html(self):
+        md, _text, _meta = extract(SAMPLE_HTML, raw=True)
+        self.assertIn("<html>", md)
+        self.assertIn("<article>", md)
+
+    def test_fallback_for_sparse_page(self):
+        md, _text, _meta = extract("<html><body><p>Short note here.</p></body></html>")
+        self.assertIn("Short note here.", md)
