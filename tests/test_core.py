@@ -79,3 +79,21 @@ class ExtractTests(unittest.TestCase):
     def test_fallback_for_sparse_page(self):
         md, _text, _meta = extract("<html><body><p>Short note here.</p></body></html>")
         self.assertIn("Short note here.", md)
+
+
+class CacheTests(unittest.TestCase):
+    def test_roundtrip_and_expiry(self):
+        with TemporaryDirectory() as tmp:
+            cache = Cache(Path(tmp) / "cache.sqlite3")
+            payload = {"markdown": "hello", "word_count": 1}
+            cache.set("https://example.com", payload)
+            self.assertEqual(cache.get("https://example.com", 60), payload)
+            self.assertEqual(cache.get("https://example.com", -1), payload)
+
+            with cache._connection() as conn:
+                conn.execute(
+                    "UPDATE scrape_cache SET fetched_at = ?", (time.time() - 100,)
+                )
+            self.assertIsNone(cache.get("https://example.com", 10))
+            self.assertIsNotNone(cache.get("https://example.com", -1))
+            self.assertEqual(cache.clear(), 1)
