@@ -139,3 +139,17 @@ class ScrapeTests(unittest.TestCase):
         with patch("speedcrawl.scraper.robots_allowed", return_value=False):
             with self.assertRaises(RobotsDenied):
                 scrape("https://example.com", use_cache=False, check_robots=True)
+
+
+class CliTests(unittest.TestCase):
+    def test_cli_prints_markdown(self):
+        from speedcrawl.cli import main
+
+        fake = MagicMock()
+        fake.markdown = "# Hello from CLI"
+        with patch("speedcrawl.cli.scrape", return_value=fake):
+            out = io.StringIO()
+            with redirect_stdout(out):
+                code = main(["scrape", "https://example.com", "--no-cache"])
+        self.assertEqual(code, 0)
+        self.assertIn("# Hello from CLI", out.getvalue())
