@@ -97,3 +97,45 @@ class CacheTests(unittest.TestCase):
             self.assertIsNone(cache.get("https://example.com", 10))
             self.assertIsNotNone(cache.get("https://example.com", -1))
             self.assertEqual(cache.clear(), 1)
+
+
+class ScrapeTests(unittest.TestCase):
+    def test_scrape_happy_path_and_cache(self):
+        with TemporaryDirectory() as tmp:
+            db = Path(tmp) / "cache.sqlite3"
+            session = MagicMock()
+            session.get.return_value = fake_response()
+            with patch("speedcrawl.scraper._make_session", return_value=session):
+                first = scrape("example.com/article", cache_path=db)
+                self.assertFalse(first.from_cache)
+                self.assertEqual(first.status_code, 200)
+                self.assertIn("speedCrawl Test Article", first.markdown)
+                self.assertGreater(first.word_count, 20)
+
+                second = scrape("https://example.com/article", cache_path=db)
+                self.assertTrue(second.from_cache)
+                self.assertEqual(second.markdown, first.markdown)
+            self.assertEqual(session.get.call_count, 1)
+
+    def test_refresh_bypasses_read_but_writes(self):
+        with TemporaryDirectory() as tmp:
+            db = Path(tmp) / "cache.sqlite3"
+            session = MagicMock()
+            session.get.return_value = fake_response()
+            with patch("speedcrawl.scraper._make_session", return_value=session):
+                scrape("https://example.com/article", cache_path=db)
+                fresh = scrape("https://example.com/article", cache_path=db, refresh=True)
+                self.assertFalse(fresh.from_cache)
+                self.assertEqual(session.get.call_count, 2)
+
+    def test_http_error_raises_fetch_error(self):
+        session = MagicMock()
+        session.get.return_value = fake_response(status=404)
+        with patch("speedcrawl.scraper._make_session", return_value=session):
+            with self.assertRaises(FetchError):
+                scrape("https://example.com/missing", use_cache=False)
+
+    def test_robots_denied(self):
+        with patch("speedcrawl.scraper.robots_allowed", return_value=False):
+            with self.assertRaises(RobotsDenied):
+                scrape("https://example.com", use_cache=False, check_robots=True)
