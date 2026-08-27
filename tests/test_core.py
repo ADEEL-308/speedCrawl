@@ -153,3 +153,7 @@ class CliTests(unittest.TestCase):
                 code = main(["scrape", "https://example.com", "--no-cache"])
         self.assertEqual(code, 0)
         self.assertIn("# Hello from CLI", out.getvalue())
+
+
+if __name__ == "__main__":
+    unittest.main()
