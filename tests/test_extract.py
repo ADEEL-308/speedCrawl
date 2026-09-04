@@ -6,3 +6,4 @@ import io
 import json
 import unittest
 from contextlib import redirect_stdout
+from unittest.mock import MagicMock, patch
