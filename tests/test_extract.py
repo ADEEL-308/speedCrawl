@@ -20,3 +20,15 @@ SCHEMA = {
     },
     "required": ["title"],
 }
+
+
+def fake_page(url: str = "https://example.com", markdown: str = "# Example\nPublished 2024.") -> ScrapeResult:
+    return ScrapeResult(
+        url=url,
+        final_url=url,
+        status_code=200,
+        title="Example",
+        markdown=markdown,
+        text="Example Published 2024.",
+        word_count=3,
+    )
