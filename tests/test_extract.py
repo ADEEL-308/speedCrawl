@@ -115,3 +115,7 @@ class ExtractTests(unittest.TestCase):
                 code = main(["extract", "https://example.com", "--schema", json.dumps(SCHEMA)])
         self.assertEqual(code, 0)
         self.assertEqual(json.loads(out.getvalue())["mode"], "agent")
+
+
+if __name__ == "__main__":
+    unittest.main()
