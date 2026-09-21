@@ -5,3 +5,5 @@ from __future__ import annotations
 import asyncio
 import unittest
 from unittest.mock import MagicMock, patch
+
+from speedcrawl import mcp_server
