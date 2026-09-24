@@ -23,3 +23,7 @@ def fake_page() -> ScrapeResult:
         text="Example",
         word_count=1,
     )
+
+
+def _fn(tool):
+    return getattr(tool, "fn", tool)
