@@ -11,3 +11,15 @@ from speedcrawl.errors import FetchError
 from speedcrawl.scraper import ScrapeResult
 
 SCHEMA = {"type": "object", "properties": {"title": {"type": "string"}}}
+
+
+def fake_page() -> ScrapeResult:
+    return ScrapeResult(
+        url="https://example.com",
+        final_url="https://example.com",
+        status_code=200,
+        title="Example",
+        markdown="# Example",
+        text="Example",
+        word_count=1,
+    )
