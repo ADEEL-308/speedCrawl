@@ -54,3 +54,7 @@ class MCPTests(unittest.TestCase):
             with self.assertRaises(ValueError) as ctx:
                 _fn(mcp_server.scrape_page)(url="https://example.com/missing")
         self.assertIn("HTTP 404", str(ctx.exception))
+
+
+if __name__ == "__main__":
+    unittest.main()
