@@ -9,3 +9,4 @@ from tempfile import TemporaryDirectory
 from unittest.mock import MagicMock, patch
 
 from speedcrawl.errors import RenderError
+from speedcrawl.render import RenderedPage, render_page
