@@ -24,3 +24,26 @@ JS_HTML = """
 </div>
 </body></html>
 """
+
+
+def playwright_mock(html: str = JS_HTML, status: int = 200, error: Exception | None = None):
+    """Build a mocked sync_playwright context manager."""
+    response = MagicMock()
+    response.status = status
+    page = MagicMock()
+    page.goto.return_value = response
+    page.content.return_value = html
+    page.url = "https://example.com/app"
+    context = MagicMock()
+    context.new_page.return_value = page
+    browser = MagicMock()
+    browser.new_context.return_value = context
+    playwright = MagicMock()
+    playwright.chromium.launch.return_value = browser
+
+    manager = MagicMock()
+    if error is not None:
+        manager.__enter__.side_effect = error
+    else:
+        manager.__enter__.return_value = playwright
+    return manager, page, browser
