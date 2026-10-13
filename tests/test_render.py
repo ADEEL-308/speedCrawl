@@ -88,3 +88,44 @@ class RenderPageTests(unittest.TestCase):
             with self.assertRaises(RenderError) as ctx:
                 render_page("https://example.com")
         self.assertIn("playwright install chromium", str(ctx.exception))
+
+
+class ScrapeRenderTests(unittest.TestCase):
+    def test_scrape_uses_renderer(self):
+        rendered = RenderedPage(html=JS_HTML, final_url="https://example.com/app", status_code=200)
+        with (
+            patch("speedcrawl.render.render_page", return_value=rendered) as mocked,
+            patch("speedcrawl.scraper._make_session", side_effect=AssertionError("HTTP must not be used")),
+        ):
+            result = scrape("https://example.com", render=True, use_cache=False)
+        self.assertIn("This paragraph only exists after the browser runs", result.markdown)
+        self.assertEqual(result.final_url, "https://example.com/app")
+        mocked.assert_called_once()
+
+    def test_render_and_plain_cache_are_separate(self):
+        rendered = RenderedPage(html=JS_HTML, final_url="https://example.com/app", status_code=200)
+        with TemporaryDirectory() as tmp:
+            db = Path(tmp) / "cache.sqlite3"
+            with (
+                patch("speedcrawl.render.render_page", return_value=rendered),
+                patch("speedcrawl.scraper._make_session") as session,
+            ):
+                session.return_value.get.return_value = MagicMock(
+                    status_code=200,
+                    text="<html><body><p>Plain HTTP content here, long enough to be extracted as an article paragraph by the library.</p></body></html>",
+                    url="https://example.com",
+                    headers={"Content-Type": "text/html"},
+                    encoding="utf-8",
+                )
+                js_result = scrape("https://example.com", render=True, cache_path=db)
+                plain_result = scrape("https://example.com", render=False, cache_path=db)
+                js_cached = scrape("https://example.com", render=True, cache_path=db)
+        self.assertTrue(js_cached.from_cache)
+        self.assertIn("This paragraph only exists after the browser runs", js_result.markdown)
+        self.assertNotIn("This paragraph only exists after the browser runs", plain_result.markdown)
+        self.assertEqual(session.return_value.get.call_count, 1)
+
+    def test_render_error_propagates(self):
+        with patch("speedcrawl.render.render_page", side_effect=RenderError("install chromium")):
+            with self.assertRaises(RenderError):
+                scrape("https://example.com", render=True, use_cache=False)
