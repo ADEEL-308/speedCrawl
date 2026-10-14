@@ -129,3 +129,7 @@ class ScrapeRenderTests(unittest.TestCase):
         with patch("speedcrawl.render.render_page", side_effect=RenderError("install chromium")):
             with self.assertRaises(RenderError):
                 scrape("https://example.com", render=True, use_cache=False)
+
+
+if __name__ == "__main__":
+    unittest.main()
