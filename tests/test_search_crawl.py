@@ -9,3 +9,5 @@ from tempfile import TemporaryDirectory
 from unittest.mock import MagicMock, patch
 
 import requests
+
+from speedcrawl.crawler import crawl
