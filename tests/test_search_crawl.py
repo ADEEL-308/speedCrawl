@@ -12,3 +12,4 @@ import requests
 
 from speedcrawl.crawler import crawl
 from speedcrawl.errors import FetchError
+from speedcrawl.scraper import ScrapeResult
