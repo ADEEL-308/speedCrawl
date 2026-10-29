@@ -16,3 +16,15 @@ from speedcrawl.scraper import ScrapeResult
 from speedcrawl.search import decode_bing_url, search
 
 ENCODED = base64.urlsafe_b64encode(b"https://example.com/").decode().rstrip("=")
+BING_HTML = f"""
+<ul>
+  <li class="b_algo">
+    <h2><a href="https://www.bing.com/ck/a?u=a1{ENCODED}">Example Home</a></h2>
+    <div class="b_caption"><p>First snippet from Bing.</p></div>
+  </li>
+  <li class="b_algo">
+    <h2><a href="https://site2.example/page">Second Result</a></h2>
+    <p>Second snippet from Bing.</p>
+  </li>
+</ul>
+"""
