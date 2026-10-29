@@ -28,3 +28,11 @@ BING_HTML = f"""
   </li>
 </ul>
 """
+
+
+def fake_get(*, text: str = BING_HTML, payload: dict | None = None, status: int = 200):
+    resp = MagicMock()
+    resp.status_code = status
+    resp.text = text
+    resp.json.return_value = payload or {}
+    return resp
