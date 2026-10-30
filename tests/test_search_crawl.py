@@ -36,3 +36,16 @@ def fake_get(*, text: str = BING_HTML, payload: dict | None = None, status: int 
     resp.text = text
     resp.json.return_value = payload or {}
     return resp
+
+
+def fake_page(url: str, html: str = "", markdown: str = "content") -> ScrapeResult:
+    return ScrapeResult(
+        url=url,
+        final_url=url,
+        status_code=200,
+        title="Test Page",
+        markdown=markdown,
+        text="content",
+        word_count=1,
+        html=html,
+    )
