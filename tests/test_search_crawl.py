@@ -49,3 +49,94 @@ def fake_page(url: str, html: str = "", markdown: str = "content") -> ScrapeResu
         word_count=1,
         html=html,
     )
+
+
+class SearchTests(unittest.TestCase):
+    def test_decode_bing_url(self):
+        self.assertEqual(decode_bing_url(f"https://www.bing.com/ck/a?u=a1{ENCODED}"), "https://example.com/")
+        self.assertEqual(decode_bing_url("https://direct.example/x"), "https://direct.example/x")
+
+    def test_bing_parser(self):
+        with patch("speedcrawl.search.requests.get", return_value=fake_get()):
+            hits = search("test query", provider="bing", use_cache=False)
+        self.assertEqual(hits.provider, "bing")
+        self.assertEqual(hits.result_count, 2)
+        self.assertEqual(hits.results[0]["title"], "Example Home")
+        self.assertEqual(hits.results[0]["url"], "https://example.com/")
+        self.assertEqual(hits.results[1]["snippet"], "Second snippet from Bing.")
+
+    def test_searxng_parser(self):
+        payload = {
+            "results": [
+                {"title": "Local Result", "url": "https://local.example/a", "content": "Local snippet", "engine": "google"}
+            ]
+        }
+        with patch("speedcrawl.search.requests.get", return_value=fake_get(payload=payload)):
+            hits = search("test", provider="searxng", use_cache=False)
+        self.assertEqual(hits.provider, "searxng")
+        self.assertEqual(hits.results[0]["source"], "google")
+
+    def test_searxng_uses_google_engine(self):
+        payload = {"results": [{"title": "G", "url": "https://g.example", "engine": "google"}]}
+        with patch("speedcrawl.search.requests.get", return_value=fake_get(payload=payload)) as mocked:
+            hits = search("query", provider="searxng", engines="google", use_cache=False)
+        self.assertEqual(hits.provider, "searxng")
+        self.assertEqual(hits.results[0]["source"], "google")
+        self.assertEqual(mocked.call_args.kwargs["params"]["engines"], "google")
+        self.assertNotIn("language", mocked.call_args.kwargs["params"])
+
+    def test_duckduckgo_provider_alias(self):
+        payload = {"results": [{"title": "DDG", "url": "https://ddg.example", "engine": "duckduckgo"}]}
+        with patch("speedcrawl.search.requests.get", return_value=fake_get(payload=payload)) as mocked:
+            hits = search("query", provider="duckduckgo", use_cache=False)
+        self.assertEqual(hits.provider, "searxng")
+        self.assertEqual(mocked.call_args.kwargs["params"]["engines"], "duckduckgo")
+        self.assertEqual(hits.results[0]["source"], "duckduckgo")
+
+    def test_searxng_retries_other_engines_when_empty(self):
+        empty = fake_get(payload={"results": []})
+        filled = fake_get(payload={"results": [{"title": "B", "url": "https://b.example", "engine": "bing"}]})
+        with patch("speedcrawl.search.requests.get", side_effect=[empty, filled]) as mocked:
+            hits = search("query", provider="searxng", engines="google", use_cache=False)
+        self.assertEqual(mocked.call_count, 2)
+        self.assertNotIn("engines", mocked.call_args_list[1].kwargs["params"])
+        self.assertEqual(hits.results[0]["source"], "bing")
+
+    def test_auto_falls_back_to_bing(self):
+        with (
+            patch("speedcrawl.search.search_searxng", side_effect=requests.ConnectionError("not running")),
+            patch("speedcrawl.search.search_bing", return_value=[{"title": "B", "url": "https://b.example"}]),
+        ):
+            hits = search("test", provider="auto", use_cache=False)
+        self.assertEqual(hits.provider, "bing")
+
+    def test_all_providers_fail_raises(self):
+        with (
+            patch("speedcrawl.search.search_searxng", side_effect=requests.ConnectionError()),
+            patch("speedcrawl.search.search_bing", side_effect=requests.ConnectionError()),
+        ):
+            with self.assertRaises(FetchError):
+                search("test", provider="auto", use_cache=False)
+
+    def test_cache(self):
+        with TemporaryDirectory() as tmp:
+            db = Path(tmp) / "cache.sqlite3"
+            with patch("speedcrawl.search.requests.get", return_value=fake_get()) as mocked:
+                first = search("hello", provider="bing", cache_path=db)
+                second = search("hello", provider="bing", cache_path=db)
+            self.assertFalse(first.from_cache)
+            self.assertTrue(second.from_cache)
+            self.assertEqual(mocked.call_count, 1)
+
+    def test_scrape_enrichment(self):
+        fake = fake_page("https://example.com/", markdown="# Full article")
+        with (
+            patch("speedcrawl.search.search_bing", return_value=[{"title": "A", "url": "https://example.com/", "snippet": "", "source": "bing"}]),
+            patch("speedcrawl.search.scrape", return_value=fake),
+        ):
+            hits = search("test", provider="bing", use_cache=False, scrape_results=True, scrape_limit=1)
+        self.assertEqual(hits.results[0]["markdown"], "# Full article")
+
+    def test_empty_query(self):
+        with self.assertRaises(ValueError):
+            search("   ", use_cache=False)
