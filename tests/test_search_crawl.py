@@ -140,3 +140,64 @@ class SearchTests(unittest.TestCase):
     def test_empty_query(self):
         with self.assertRaises(ValueError):
             search("   ", use_cache=False)
+
+
+class CrawlTests(unittest.TestCase):
+    def _mock_pages(self):
+        pages = {
+            "https://example.com/": '<a href="/a">A</a><a href="/b">B</a>'
+            '<a href="https://other.example/x">X</a><a href="/manual.pdf">PDF</a>',
+            "https://example.com/a": '<a href="/deep">Deep</a>',
+            "https://example.com/b": "",
+            "https://example.com/deep": "",
+        }
+
+        def fetch(url, **kwargs):
+            if url not in pages:
+                raise FetchError(f"HTTP 404 for {url}")
+            return fake_page(url, html=pages[url])
+
+        return fetch
+
+    def test_bfs_depth_and_same_domain(self):
+        with patch("speedcrawl.crawler.scrape", side_effect=self._mock_pages()):
+            result = crawl("https://example.com/", max_pages=10, max_depth=2, delay=0)
+        urls = [p["url"] for p in result.pages]
+        self.assertIn("https://example.com/", urls)
+        self.assertIn("https://example.com/a", urls)
+        self.assertIn("https://example.com/deep", urls)
+        self.assertNotIn("https://other.example/x", urls)  # external skipped
+        self.assertNotIn("https://example.com/manual.pdf", urls)  # file skipped
+        depths = {p["url"]: p["depth"] for p in result.pages}
+        self.assertEqual(depths["https://example.com/deep"], 2)
+        self.assertEqual(result.pages_crawled, 4)
+
+    def test_max_pages(self):
+        with patch("speedcrawl.crawler.scrape", side_effect=self._mock_pages()):
+            result = crawl("https://example.com/", max_pages=2, max_depth=3, delay=0)
+        self.assertEqual(result.pages_crawled, 2)
+
+    def test_include_exclude(self):
+        with patch("speedcrawl.crawler.scrape", side_effect=self._mock_pages()):
+            result = crawl("https://example.com/", max_pages=10, max_depth=1, delay=0, exclude=r"/b$")
+        self.assertNotIn("https://example.com/b", [p["url"] for p in result.pages])
+
+    def test_failed_pages_recorded(self):
+        def fetch(url, **kwargs):
+            if url == "https://example.com/b":
+                raise FetchError("boom")
+            return fake_page(url, html='<a href="/b">B</a>')
+
+        with patch("speedcrawl.crawler.scrape", side_effect=fetch):
+            result = crawl("https://example.com/", max_pages=5, max_depth=1, delay=0)
+        self.assertEqual(result.errors, 1)
+        self.assertIn("boom", result.failed[0]["error"])
+
+    def test_output_dir_writes_markdown(self):
+        with TemporaryDirectory() as tmp:
+            with patch("speedcrawl.crawler.scrape", side_effect=self._mock_pages()):
+                result = crawl("https://example.com/", max_pages=2, max_depth=1, delay=0, output_dir=tmp)
+            files = sorted(Path(tmp).glob("*.md"))
+            self.assertEqual(len(files), 2)
+            self.assertEqual(files[0].read_text(), "content")
+            self.assertTrue(Path(result.output_dir).is_dir())
