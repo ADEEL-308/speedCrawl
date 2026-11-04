@@ -201,3 +201,7 @@ class CrawlTests(unittest.TestCase):
             self.assertEqual(len(files), 2)
             self.assertEqual(files[0].read_text(), "content")
             self.assertTrue(Path(result.output_dir).is_dir())
+
+
+if __name__ == "__main__":
+    unittest.main()
