@@ -11,3 +11,13 @@ speedCrawl is a **self-hosted web research toolkit** built for LLMs and agents. 
 
 It is a free, lightweight alternative to hosted scraping APIs such as Firecrawl: everything runs on your own machine, so your research data never leaves it.
 
+## Why speedCrawl?
+
+- **No API key, no billing** — no hosted scraping service, no per-page charges.
+- **Privacy-first & self-hosted** — searches via your own SearXNG Docker container; pages fetched locally.
+- **Multiple interfaces** — MCP server for AI agents, CLI with `--json`, and a FastAPI HTTP API.
+- **LLM-agnostic extraction** — works with free models; Mode A needs no model at all.
+- **JavaScript support** — optional headless Chromium via Playwright for React/Vue/Next.js pages.
+- **Polite crawling** — depth/page caps, regex filters, `robots.txt` support and configurable delay.
+- **Built-in caching** — SQLite cache with TTL so repeated research never re-hits a site.
+
