@@ -38,3 +38,24 @@ It is a free, lightweight alternative to hosted scraping APIs such as Firecrawl:
 - [Comparison](#comparison)
 - [License](#license)
 
+## Install
+
+```bash
+git clone https://github.com/ADEEL-308/speedCrawl.git
+cd speedCrawl
+python3 -m venv .venv
+./.venv/bin/pip install -r requirements.txt
+
+# Optional: MCP server (Claude Code, OpenCode, Cursor, VS Code)
+./.venv/bin/pip install -r requirements-mcp.txt
+
+# Optional: JavaScript rendering for SPA / JS-heavy pages
+./.venv/bin/pip install -r requirements-js.txt
+./.venv/bin/python -m playwright install chromium
+
+# Optional: private SearXNG for local, key-free web search
+docker compose up -d
+```
+
+All dependencies are free and open-source: `requests`, `trafilatura`, `beautifulsoup4`, `fastapi`, `uvicorn`, `mcp`, `playwright`, and SearXNG.
+
