@@ -21,3 +21,20 @@ It is a free, lightweight alternative to hosted scraping APIs such as Firecrawl:
 - **Polite crawling** — depth/page caps, regex filters, `robots.txt` support and configurable delay.
 - **Built-in caching** — SQLite cache with TTL so repeated research never re-hits a site.
 
+## Table of contents
+
+- [Install](#install)
+- [1. Scrape — URL to Markdown](#1-scrape--url-to-markdown)
+- [2. Search — web search without an API key](#2-search--web-search-without-an-api-key)
+- [3. Crawl — website crawler](#3-crawl--website-crawler)
+- [4. Extract — structured JSON extraction](#4-extract--structured-json-extraction)
+- [5. JavaScript rendering](#5-javascript-rendering)
+- [6. MCP server for AI agents](#6-mcp-server-for-ai-agents)
+- [7. HTTP API](#7-http-api)
+- [8. Python API](#8-python-api)
+- [Cache](#cache)
+- [Configuration](#configuration)
+- [Tests](#tests)
+- [Comparison](#comparison)
+- [License](#license)
+
