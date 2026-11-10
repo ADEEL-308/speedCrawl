@@ -59,3 +59,13 @@ docker compose up -d
 
 All dependencies are free and open-source: `requests`, `trafilatura`, `beautifulsoup4`, `fastapi`, `uvicorn`, `mcp`, `playwright`, and SearXNG.
 
+## 1. Scrape — URL to Markdown
+
+```bash
+./.venv/bin/python -m speedcrawl scrape https://example.com
+./.venv/bin/python -m speedcrawl scrape example.com -o article.md --json
+./.venv/bin/python -m speedcrawl scrape https://example.com --refresh --robots
+```
+
+Returns `title`, `author`, `published_at`, `description`, clean `markdown`, plain `text`, `word_count`, timing and cache status. `--raw` keeps the original HTML.
+
