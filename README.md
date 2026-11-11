@@ -69,3 +69,17 @@ All dependencies are free and open-source: `requests`, `trafilatura`, `beautiful
 
 Returns `title`, `author`, `published_at`, `description`, clean `markdown`, plain `text`, `word_count`, timing and cache status. `--raw` keeps the original HTML.
 
+## 2. Search — web search without an API key
+
+`auto` tries the local **SearXNG** instance first (Google engine preferred), then falls back to **Bing**, so search works even without Docker.
+
+```bash
+./.venv/bin/python -m speedcrawl search "python trafilatura documentation" --limit 5
+./.venv/bin/python -m speedcrawl search "topic" --provider bing
+./.venv/bin/python -m speedcrawl search "topic" --provider duckduckgo
+./.venv/bin/python -m speedcrawl search "topic" --engines google
+./.venv/bin/python -m speedcrawl search "trafilatura" --scrape --scrape-limit 2 --json
+```
+
+With `--scrape`, the top results also carry the full page Markdown — ideal for **agentic web research** and RAG pipelines.
+
