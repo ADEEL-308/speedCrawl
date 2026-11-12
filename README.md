@@ -83,3 +83,12 @@ Returns `title`, `author`, `published_at`, `description`, clean `markdown`, plai
 
 With `--scrape`, the top results also carry the full page Markdown — ideal for **agentic web research** and RAG pipelines.
 
+## 3. Crawl — website crawler
+
+```bash
+./.venv/bin/python -m speedcrawl crawl https://trafilatura.readthedocs.io/en/latest/ \
+  --max-pages 3 --depth 1 --delay 0.5 --out-dir ./pages
+```
+
+Flags: `--include REGEX`, `--exclude REGEX`, `--external`, `--depth N`, `--max-pages N`, `--delay SEC`, `--raw`, `--robots`, `--js`. Non-HTML files and duplicates are skipped.
+
