@@ -92,3 +92,26 @@ With `--scrape`, the top results also carry the full page Markdown — ideal for
 
 Flags: `--include REGEX`, `--exclude REGEX`, `--external`, `--depth N`, `--max-pages N`, `--delay SEC`, `--raw`, `--robots`, `--js`. Non-HTML files and duplicates are skipped.
 
+## 4. Extract — structured JSON extraction
+
+**Mode A (default) — no model, no key, no setup.** speedCrawl returns Markdown + your JSON Schema + an instruction; the LLM already calling it produces the final JSON. Works with any model, including free ones.
+
+```bash
+./.venv/bin/python -m speedcrawl extract https://example.com \
+  --schema '{"type":"object","properties":{"domain":{"type":"string"}},"required":["domain"]}'
+```
+
+**Mode B (optional) — a separate LLM does the extraction.**
+
+| Provider | Environment variables |
+|---|---|
+| `none` (default) | Mode A — no model needed |
+| `ollama` | `SPEEDCRAWL_OLLAMA_URL`, `SPEEDCRAWL_OLLAMA_MODEL` |
+| `opencode` | `SPEEDCRAWL_OPENCODE_URL`, `SPEEDCRAWL_OPENCODE_MODEL` |
+| `openai-compatible` | `SPEEDCRAWL_OPENAI_BASE_URL`, `SPEEDCRAWL_OPENAI_MODEL`, `SPEEDCRAWL_OPENAI_API_KEY` |
+| `anthropic` | `SPEEDCRAWL_ANTHROPIC_API_KEY`, `SPEEDCRAWL_ANTHROPIC_MODEL` |
+
+```bash
+SPEEDCRAWL_LLM_PROVIDER=ollama ./.venv/bin/python -m speedcrawl extract URL --schema ./schema.json
+```
+
