@@ -115,3 +115,14 @@ Flags: `--include REGEX`, `--exclude REGEX`, `--external`, `--depth N`, `--max-p
 SPEEDCRAWL_LLM_PROVIDER=ollama ./.venv/bin/python -m speedcrawl extract URL --schema ./schema.json
 ```
 
+## 5. JavaScript rendering
+
+Add `--js` to `scrape`, `crawl` or `extract` to execute page scripts in headless Chromium before extraction. Useful for React/Vue/Next.js pages, lazy-loaded articles and infinite-scroll sites.
+
+```bash
+./.venv/bin/python -m speedcrawl scrape https://quotes.toscrape.com/js/ --js --wait-ms 1500
+./.venv/bin/python -m speedcrawl crawl https://example.com --js --depth 1 --scroll
+```
+
+Options: `--wait-until {domcontentloaded,load,networkidle,commit}`, `--wait-ms N`, `--scroll`. Rendered and plain results are cached separately.
+
