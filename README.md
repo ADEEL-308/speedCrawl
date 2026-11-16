@@ -126,3 +126,32 @@ Add `--js` to `scrape`, `crawl` or `extract` to execute page scripts in headless
 
 Options: `--wait-until {domcontentloaded,load,networkidle,commit}`, `--wait-ms N`, `--scroll`. Rendered and plain results are cached separately.
 
+## 6. MCP server for AI agents
+
+Four native tools: `scrape_page`, `search_web`, `crawl_site`, `extract_data`.
+
+**OpenCode** — add to your `opencode.json`:
+
+```json
+{
+  "mcp": {
+    "speedcrawl": {
+      "type": "local",
+      "command": ["<absolute-path>/speedCrawl/.venv/bin/python", "-m", "speedcrawl.mcp_server"],
+      "environment": { "PYTHONPATH": "<absolute-path>/speedCrawl" },
+      "enabled": true
+    }
+  }
+}
+```
+
+**Claude Code:**
+
+```bash
+claude mcp add speedcrawl \
+  --env PYTHONPATH=/absolute/path/to/speedCrawl \
+  -- /absolute/path/to/speedCrawl/.venv/bin/python -m speedcrawl.mcp_server
+```
+
+Other MCP clients: point their config at the same stdio command. Restart your client after updating so it reloads the tool definitions.
+
