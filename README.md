@@ -155,3 +155,13 @@ claude mcp add speedcrawl \
 
 Other MCP clients: point their config at the same stdio command. Restart your client after updating so it reloads the tool definitions.
 
+## 7. HTTP API
+
+```bash
+./.venv/bin/python -m speedcrawl serve --port 8765
+curl -X POST http://127.0.0.1:8765/extract -H 'Content-Type: application/json' \
+  -d '{"url":"https://example.com","schema":{"type":"object","properties":{"domain":{"type":"string"}}}}'
+```
+
+Endpoints: `/health`, `/scrape`, `/search`, `/crawl`, `/extract` (POST + GET variants). All responses: `{"success": true, "data": {...}}`. Interactive docs: `http://127.0.0.1:8765/docs`.
+
