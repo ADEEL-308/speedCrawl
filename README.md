@@ -165,3 +165,17 @@ curl -X POST http://127.0.0.1:8765/extract -H 'Content-Type: application/json' \
 
 Endpoints: `/health`, `/scrape`, `/search`, `/crawl`, `/extract` (POST + GET variants). All responses: `{"success": true, "data": {...}}`. Interactive docs: `http://127.0.0.1:8765/docs`.
 
+## 8. Python API
+
+```python
+from speedcrawl.scraper import scrape
+from speedcrawl.search import search
+from speedcrawl.crawler import crawl
+from speedcrawl.extract import extract
+
+print(scrape("https://example.com").markdown)
+print(search("python scraper", limit=5).results)
+print(crawl("https://example.com", max_pages=3).pages)
+print(extract("https://example.com", {"type": "object", "properties": {"title": {"type": "string"}}}).to_dict())
+```
+
