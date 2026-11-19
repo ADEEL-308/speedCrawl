@@ -188,3 +188,13 @@ All commands share `~/.speedcrawl/cache.sqlite3` (override with `SPEEDCRAWL_CACH
 ./.venv/bin/python -m speedcrawl cache clear
 ```
 
+## Configuration
+
+| Variable | Purpose |
+|---|---|
+| `SPEEDCRAWL_CACHE` | Cache database path |
+| `SPEEDCRAWL_SEARCH_PROVIDER` | `auto`, `searxng`, `duckduckgo`, `bing` |
+| `SPEEDCRAWL_SEARXNG_URL` | SearXNG base URL (default `http://127.0.0.1:8080`) |
+| `SPEEDCRAWL_SEARXNG_ENGINES` | Preferred SearXNG engine(s), default `google` |
+| `SPEEDCRAWL_LLM_PROVIDER` | `none`, `ollama`, `opencode`, `openai-compatible`, `anthropic` |
+
