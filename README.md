@@ -179,3 +179,12 @@ print(crawl("https://example.com", max_pages=3).pages)
 print(extract("https://example.com", {"type": "object", "properties": {"title": {"type": "string"}}}).to_dict())
 ```
 
+## Cache
+
+All commands share `~/.speedcrawl/cache.sqlite3` (override with `SPEEDCRAWL_CACHE`); `--no-cache` bypasses it.
+
+```bash
+./.venv/bin/python -m speedcrawl cache path
+./.venv/bin/python -m speedcrawl cache clear
+```
+
