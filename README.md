@@ -198,3 +198,11 @@ All commands share `~/.speedcrawl/cache.sqlite3` (override with `SPEEDCRAWL_CACH
 | `SPEEDCRAWL_SEARXNG_ENGINES` | Preferred SearXNG engine(s), default `google` |
 | `SPEEDCRAWL_LLM_PROVIDER` | `none`, `ollama`, `opencode`, `openai-compatible`, `anthropic` |
 
+## Tests
+
+```bash
+./.venv/bin/python -m unittest discover -s tests -v
+```
+
+51 offline tests — HTTP, browser and LLM calls are mocked.
+
