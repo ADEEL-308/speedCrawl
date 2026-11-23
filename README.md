@@ -206,3 +206,16 @@ All commands share `~/.speedcrawl/cache.sqlite3` (override with `SPEEDCRAWL_CACH
 
 51 offline tests — HTTP, browser and LLM calls are mocked.
 
+## Comparison
+
+| Feature | speedCrawl | Hosted scraping APIs |
+|---|---|---|
+| API key required | No | Yes |
+| Runs locally / self-hosted | Yes | No |
+| Search without API key | Yes (SearXNG + Bing) | Usually no |
+| Website crawler | Yes | Often paid extra |
+| Structured JSON extraction | Yes (any LLM, or none) | Model-locked |
+| JavaScript rendering | Optional, local Chromium | Included but billed |
+| Data leaves your machine | No | Yes |
+| Cost | Free (MIT) | Usage-based |
+
