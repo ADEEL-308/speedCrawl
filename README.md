@@ -219,3 +219,15 @@ All commands share `~/.speedcrawl/cache.sqlite3` (override with `SPEEDCRAWL_CACH
 | Data leaves your machine | No | Yes |
 | Cost | Free (MIT) | Usage-based |
 
+## Design
+
+| Piece | Implementation |
+|---|---|
+| Fetch / extract content | `requests` + retry, `trafilatura` + `BeautifulSoup` fallback |
+| Search | SearXNG JSON API (local Docker) → Bing HTML fallback |
+| Crawl | BFS, depth/page caps, regex filters, `robots.txt`, polite delay |
+| Structured extraction | Mode A (calling LLM) + optional Ollama / OpenCode / OpenAI-compatible / Anthropic |
+| JavaScript rendering | Playwright + headless Chromium in a worker thread |
+| Agent integration | MCP server (stdio) + CLI JSON + FastAPI |
+| Cache | `sqlite3` (stdlib), TTL + refresh |
+
