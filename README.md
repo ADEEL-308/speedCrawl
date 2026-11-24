@@ -231,3 +231,12 @@ All commands share `~/.speedcrawl/cache.sqlite3` (override with `SPEEDCRAWL_CACH
 | Agent integration | MCP server (stdio) + CLI JSON + FastAPI |
 | Cache | `sqlite3` (stdlib), TTL + refresh |
 
+## Roadmap
+
+- [x] `scrape`, `search`, `crawl`
+- [x] LLM-agnostic `extract` (Mode A default, optional Mode B providers)
+- [x] MCP server for Claude Code / OpenCode / any MCP client
+- [x] Playwright renderer for JavaScript-heavy sites
+- [ ] More search engines & result ranking options
+- [ ] E-commerce / job-board extraction recipes
+
