@@ -240,3 +240,8 @@ All commands share `~/.speedcrawl/cache.sqlite3` (override with `SPEEDCRAWL_CACH
 - [ ] More search engines & result ranking options
 - [ ] E-commerce / job-board extraction recipes
 
+## License
+
+MIT — free to use, modify and redistribute. Built on trafilatura, requests, beautifulsoup4, fastapi, uvicorn, mcp, playwright and SearXNG.
+
+**Keywords:** web scraping, web crawler, search API, URL to Markdown, LLM tools, MCP server, SearXNG, Playwright, structured data extraction, self-hosted, no API key, Firecrawl alternative, AI web research, Python scraper.
