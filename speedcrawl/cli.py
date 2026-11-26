@@ -7,6 +7,7 @@ import json
 import os
 import sys
 from pathlib import Path
+from typing import Any
 
 from . import __version__
 from .cache import default_cache_path
@@ -54,6 +55,10 @@ def build_parser() -> argparse.ArgumentParser:
     p_search.add_argument("-o", "--output", type=Path, help="write result to a file")
     p_search.add_argument("--no-cache", action="store_true")
     p_search.add_argument("--timeout", type=float, default=10.0)
+    p_search.add_argument("--federated", action="store_true", help="use federated search providers")
+    p_search.add_argument("--providers", default=None, help="comma-separated providers: github,stackexchange,wikipedia")
+    p_search.add_argument("--format", choices=["table", "json"], default="table")
+    p_search.add_argument("--show-provider-status", action="store_true")
 
     p_crawl = sub.add_parser("crawl", help="crawl pages on the same domain")
     p_crawl.add_argument("url", help="starting URL")
@@ -140,7 +145,43 @@ def _cmd_scrape(args: argparse.Namespace) -> int:
     return 0
 
 
+def _render_federated(response: Any) -> str:
+    lines = [
+        "speedCrawl Federated Search",
+        "",
+        f"Query: {response.query}  |  intent: {response.intent}  |  {len(response.results)} result(s)",
+        "",
+        "Rank  Source         Title",
+        "----  -------------  ---------------------------------",
+    ]
+    for item in response.results:
+        source = str(item.get("source", ""))[:13]
+        title = str(item.get("title", ""))[:48]
+        lines.append(f"{item.get('rank', 0):<5} {source:<14} {title}")
+    if response.provider_status:
+        lines += ["", "Providers:"]
+        for name, status in response.provider_status.items():
+            latency = status.get("latency_ms")
+            lines.append(f"  {name:<14} {status.get('status', 'unknown'):<10} {latency if latency is not None else '-'} ms")
+    lines += ["", f"Partial: {response.partial_results}  |  Cached: {response.cached}  |  {response.elapsed_ms} ms"]
+    return "\n".join(lines) + "\n"
+
+
 def _cmd_search(args: argparse.Namespace) -> int:
+    if args.federated:
+        from .federated import search_federated_sync
+
+        providers = [p.strip() for p in args.providers.split(",") if p.strip()] if args.providers else None
+        response = search_federated_sync(
+            args.query,
+            limit=args.limit,
+            providers=providers,
+            include_provider_status=args.show_provider_status,
+        )
+        content = json.dumps(response.to_dict(), indent=2, ensure_ascii=False) if (args.json or args.format == "json") else _render_federated(response)
+        _emit(content, args.output, response.intent)
+        return 0 if response.results or not response.partial_results else 1
+
     from .search import search
 
     response = search(

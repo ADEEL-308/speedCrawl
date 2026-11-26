@@ -26,6 +26,8 @@ It is a free, lightweight alternative to hosted scraping APIs such as Firecrawl:
 - [Install](#install)
 - [1. Scrape — URL to Markdown](#1-scrape--url-to-markdown)
 - [2. Search — web search without an API key](#2-search--web-search-without-an-api-key)
+- [2a. Federated search (M1)](#2a-federated-search-m1)
+- [2b. Search quality benchmark (M0)](#2b-search-quality-benchmark-m0)
 - [3. Crawl — website crawler](#3-crawl--website-crawler)
 - [4. Extract — structured JSON extraction](#4-extract--structured-json-extraction)
 - [5. JavaScript rendering](#5-javascript-rendering)
@@ -82,6 +84,34 @@ Returns `title`, `author`, `published_at`, `description`, clean `markdown`, plai
 ```
 
 With `--scrape`, the top results also carry the full page Markdown — ideal for **agentic web research** and RAG pipelines.
+
+## 2a. Federated search (M1)
+
+Federated search combines free, keyless sources — **GitHub, Stack Exchange and Wikipedia** — with a local relevance engine. It is opt-in so the existing search path stays unchanged:
+
+```bash
+./.venv/bin/python -m speedcrawl search "trafilatura documentation" --federated   --limit 5 --show-provider-status
+./.venv/bin/python -m speedcrawl search "RAG evaluation" --federated --providers github,stackexchange --format json
+```
+
+Pipeline: deterministic intent routing → parallel provider calls → URL canonicalization and deduplication → reciprocal rank fusion (`k=60`) + BM25 (`k1=1.2`, `b=0.75`) with percentile normalization (0.65 / 0.35 weights) → exact-phrase boost → diversity reranking (MMR `λ=0.8`, soft 3-per-domain cap). Provider health uses a circuit breaker (`HEALTHY → DEGRADED → OPEN → HALF_OPEN`), and provider responses are cached in SQLite with per-provider TTLs. One failed provider returns partial results, never an exception.
+
+New interfaces: MCP tool `search_federated`, API `POST /search/federated`. All original tools and `/search` remain intact.
+
+## 2b. Search quality benchmark (M0)
+
+```bash
+PYTHONPATH=. ./.venv/bin/python -m benchmarks.search.run_benchmark   --input tests/search/fixtures/baseline/federated_m1.jsonl   --system federated_m1 --output benchmark-results/m0-federated.json
+```
+
+50 frozen queries (10 in each of 5 categories), human-assigned 0–3 grades, offline fixtures and metrics: Precision@5, Recall@10, MRR, nDCG@10, duplicate rate, provider latency and failure rate. Reports land in `benchmark-results/`.
+
+| System | P@5 | Recall@10 | MRR | nDCG@10 |
+|---|---:|---:|---:|---:|
+| Existing SearXNG/Bing search | 0.000 | 0.000 | 0.000 | 0.000 |
+| Federated M1 | 0.024 | 0.090 | 0.077 | 0.075 |
+
+These are measured results from this machine, not claims about other services. Scores remain low: free structured sources have narrow coverage, and some live calls hit provider rate limits. See `benchmarks/search/README.md`.
 
 ## 3. Crawl — website crawler
 
@@ -204,7 +234,7 @@ All commands share `~/.speedcrawl/cache.sqlite3` (override with `SPEEDCRAWL_CACH
 ./.venv/bin/python -m unittest discover -s tests -v
 ```
 
-51 offline tests — HTTP, browser and LLM calls are mocked.
+72 offline tests — HTTP, browser, LLM and provider calls are mocked.
 
 ## Comparison
 
@@ -224,7 +254,7 @@ All commands share `~/.speedcrawl/cache.sqlite3` (override with `SPEEDCRAWL_CACH
 | Piece | Implementation |
 |---|---|
 | Fetch / extract content | `requests` + retry, `trafilatura` + `BeautifulSoup` fallback |
-| Search | SearXNG JSON API (local Docker) → Bing HTML fallback |
+| Search | Legacy SearXNG/Bing path + opt-in federated GitHub/StackExchange/Wikipedia with local RRF+BM25 ranking |
 | Crawl | BFS, depth/page caps, regex filters, `robots.txt`, polite delay |
 | Structured extraction | Mode A (calling LLM) + optional Ollama / OpenCode / OpenAI-compatible / Anthropic |
 | JavaScript rendering | Playwright + headless Chromium in a worker thread |
@@ -237,6 +267,8 @@ All commands share `~/.speedcrawl/cache.sqlite3` (override with `SPEEDCRAWL_CACH
 - [x] LLM-agnostic `extract` (Mode A default, optional Mode B providers)
 - [x] MCP server for Claude Code / OpenCode / any MCP client
 - [x] Playwright renderer for JavaScript-heavy sites
+- [x] M0 search benchmark: 50 frozen queries and offline metrics
+- [x] M1 federated search MVP: GitHub, Stack Exchange, Wikipedia
 - [ ] More search engines & result ranking options
 - [ ] E-commerce / job-board extraction recipes
 

@@ -13,6 +13,7 @@ from mcp.server.fastmcp import FastMCP
 from .crawler import crawl
 from .errors import speedCrawlError
 from .extract import extract
+from .federated.errors import FederatedSearchError
 from .scraper import scrape
 from .search import search
 
@@ -88,6 +89,34 @@ def search_web(
         scrape_results=scrape_results,
         engines=engines,
     ).to_dict()
+
+
+@mcp.tool()
+def search_federated(
+    query: str,
+    limit: int = 10,
+    providers: list[str] | None = None,
+    include_provider_status: bool = False,
+) -> dict[str, Any]:
+    """Federated web search across free, keyless sources with local ranking.
+
+    Args:
+        query: Search question.
+        limit: Number of results (1-50).
+        providers: Optional list of github, stackexchange, wikipedia.
+        include_provider_status: Include provider health, latency and result counts.
+    """
+    from .federated import search_federated_sync
+
+    try:
+        return search_federated_sync(
+            query,
+            limit=limit,
+            providers=providers,
+            include_provider_status=include_provider_status,
+        ).to_dict()
+    except (ValueError, FederatedSearchError) as exc:
+        raise ValueError(str(exc)) from exc
 
 
 @mcp.tool()

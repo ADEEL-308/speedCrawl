@@ -1,0 +1,27 @@
+{
+  "regressions": [
+    {
+      "name": "test_trafilatura_result_outranks_python_only_result",
+      "query": "python trafilatura documentation",
+      "candidates": [
+        {
+          "url": "https://docs.python.org/3/",
+          "title": "Python Documentation",
+          "snippet": "Official documentation for the Python programming language.",
+          "source": "wikipedia",
+          "source_type": "documentation",
+          "raw_rank": 1
+        },
+        {
+          "url": "https://trafilatura.readthedocs.io/",
+          "title": "Trafilatura documentation",
+          "snippet": "Python library for web scraping, main text extraction and metadata extraction.",
+          "source": "github",
+          "source_type": "documentation",
+          "raw_rank": 5
+        }
+      ],
+      "expected_top_url": "https://trafilatura.readthedocs.io/"
+    }
+  ]
+}

@@ -1,0 +1,751 @@
+{
+  "benchmark_version": "m0-v1",
+  "grading_scale": {
+    "0": "Irrelevant",
+    "1": "Weakly related",
+    "2": "Relevant",
+    "3": "Highly relevant"
+  },
+  "query_count": 50,
+  "queries": [
+    {
+      "id": "PY01",
+      "category": "python_engineering",
+      "query": "Python requests session connection pooling documentation",
+      "intent": "",
+      "expected": [
+        {
+          "url": "https://requests.readthedocs.io/en/latest/user/advanced/",
+          "grade": 3
+        }
+      ],
+      "hard_negatives": [],
+      "answer_key": []
+    },
+    {
+      "id": "PY02",
+      "category": "python_engineering",
+      "query": "Python trafilatura documentation extract article text",
+      "intent": "",
+      "expected": [
+        {
+          "url": "https://trafilatura.readthedocs.io/",
+          "grade": 3
+        },
+        {
+          "url": "https://github.com/adbar/trafilatura",
+          "grade": 3
+        },
+        {
+          "url": "https://beautiful-soup-4.readthedocs.io/en/latest/",
+          "grade": 1
+        }
+      ],
+      "hard_negatives": [
+        {
+          "url_pattern": "python.org",
+          "reason": "Python-only match without Trafilatura relevance"
+        }
+      ],
+      "answer_key": [
+        "Trafilatura extracts main text from web pages",
+        "Trafilatura supports metadata extraction"
+      ]
+    },
+    {
+      "id": "PY03",
+      "category": "python_engineering",
+      "query": "BeautifulSoup Python parse HTML documentation",
+      "intent": "",
+      "expected": [
+        {
+          "url": "https://beautiful-soup-4.readthedocs.io/en/latest/",
+          "grade": 3
+        }
+      ],
+      "hard_negatives": [],
+      "answer_key": []
+    },
+    {
+      "id": "PY04",
+      "category": "python_engineering",
+      "query": "Python Playwright browser automation documentation",
+      "intent": "",
+      "expected": [
+        {
+          "url": "https://playwright.dev/python/docs/intro",
+          "grade": 3
+        }
+      ],
+      "hard_negatives": [],
+      "answer_key": []
+    },
+    {
+      "id": "PY05",
+      "category": "python_engineering",
+      "query": "FastAPI Python asynchronous endpoints documentation",
+      "intent": "",
+      "expected": [
+        {
+          "url": "https://fastapi.tiangolo.com/async/",
+          "grade": 3
+        }
+      ],
+      "hard_negatives": [],
+      "answer_key": []
+    },
+    {
+      "id": "PY06",
+      "category": "python_engineering",
+      "query": "Python SQLite concurrent access WAL mode documentation",
+      "intent": "",
+      "expected": [
+        {
+          "url": "https://www.sqlite.org/wal.html",
+          "grade": 3
+        }
+      ],
+      "hard_negatives": [],
+      "answer_key": []
+    },
+    {
+      "id": "PY07",
+      "category": "python_engineering",
+      "query": "Python robots.txt parser urllib robotparser documentation",
+      "intent": "",
+      "expected": [
+        {
+          "url": "https://docs.python.org/3/library/urllib.robotparser.html",
+          "grade": 3
+        }
+      ],
+      "hard_negatives": [],
+      "answer_key": []
+    },
+    {
+      "id": "PY08",
+      "category": "python_engineering",
+      "query": "Python httpx async client connection pooling documentation",
+      "intent": "",
+      "expected": [
+        {
+          "url": "https://www.python-httpx.org/async/",
+          "grade": 3
+        }
+      ],
+      "hard_negatives": [],
+      "answer_key": []
+    },
+    {
+      "id": "PY09",
+      "category": "python_engineering",
+      "query": "Python asyncio semaphore concurrency documentation",
+      "intent": "",
+      "expected": [
+        {
+          "url": "https://docs.python.org/3/library/asyncio-sync.html",
+          "grade": 3
+        }
+      ],
+      "hard_negatives": [],
+      "answer_key": []
+    },
+    {
+      "id": "PY10",
+      "category": "python_engineering",
+      "query": "Python pytest parametrized tests documentation",
+      "intent": "",
+      "expected": [
+        {
+          "url": "https://docs.pytest.org/en/stable/how-to/parametrize.html",
+          "grade": 3
+        }
+      ],
+      "hard_negatives": [],
+      "answer_key": []
+    },
+    {
+      "id": "AI01",
+      "category": "ai_ml_research",
+      "query": "Retrieval augmented generation original research paper",
+      "intent": "",
+      "expected": [
+        {
+          "url": "https://arxiv.org/abs/2005.11401",
+          "grade": 3
+        }
+      ],
+      "hard_negatives": [],
+      "answer_key": []
+    },
+    {
+      "id": "AI02",
+      "category": "ai_ml_research",
+      "query": "Attention is all you need transformer architecture paper",
+      "intent": "",
+      "expected": [
+        {
+          "url": "https://arxiv.org/abs/1706.03762",
+          "grade": 3
+        }
+      ],
+      "hard_negatives": [],
+      "answer_key": []
+    },
+    {
+      "id": "AI03",
+      "category": "ai_ml_research",
+      "query": "Dense passage retrieval open domain question answering",
+      "intent": "",
+      "expected": [
+        {
+          "url": "https://arxiv.org/abs/2004.04906",
+          "grade": 3
+        }
+      ],
+      "hard_negatives": [],
+      "answer_key": []
+    },
+    {
+      "id": "AI04",
+      "category": "ai_ml_research",
+      "query": "BM25 probabilistic relevance ranking information retrieval",
+      "intent": "",
+      "expected": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Okapi_BM25",
+          "grade": 3
+        },
+        {
+          "url": "https://nlp.stanford.edu/IR-book/",
+          "grade": 3
+        }
+      ],
+      "hard_negatives": [],
+      "answer_key": []
+    },
+    {
+      "id": "AI05",
+      "category": "ai_ml_research",
+      "query": "Reciprocal rank fusion combining multiple search rankings",
+      "intent": "",
+      "expected": [
+        {
+          "url": "https://plg.uwaterloo.ca/~gvcormac/cormacksigir09-rrf.pdf",
+          "grade": 3
+        }
+      ],
+      "hard_negatives": [],
+      "answer_key": []
+    },
+    {
+      "id": "AI06",
+      "category": "ai_ml_research",
+      "query": "Sentence BERT sentence embeddings semantic similarity",
+      "intent": "",
+      "expected": [
+        {
+          "url": "https://arxiv.org/abs/1908.10084",
+          "grade": 3
+        }
+      ],
+      "hard_negatives": [],
+      "answer_key": []
+    },
+    {
+      "id": "AI07",
+      "category": "ai_ml_research",
+      "query": "LoRA low rank adaptation large language models",
+      "intent": "",
+      "expected": [
+        {
+          "url": "https://arxiv.org/abs/2106.09685",
+          "grade": 3
+        }
+      ],
+      "hard_negatives": [],
+      "answer_key": []
+    },
+    {
+      "id": "AI08",
+      "category": "ai_ml_research",
+      "query": "ReAct reasoning and acting language models",
+      "intent": "",
+      "expected": [
+        {
+          "url": "https://arxiv.org/abs/2210.03629",
+          "grade": 3
+        }
+      ],
+      "hard_negatives": [],
+      "answer_key": []
+    },
+    {
+      "id": "AI09",
+      "category": "ai_ml_research",
+      "query": "MTEB massive text embedding benchmark",
+      "intent": "",
+      "expected": [
+        {
+          "url": "https://arxiv.org/abs/2210.07316",
+          "grade": 3
+        }
+      ],
+      "hard_negatives": [],
+      "answer_key": []
+    },
+    {
+      "id": "AI10",
+      "category": "ai_ml_research",
+      "query": "RAGAS automated evaluation retrieval augmented generation",
+      "intent": "",
+      "expected": [
+        {
+          "url": "https://arxiv.org/abs/2309.15217",
+          "grade": 3
+        },
+        {
+          "url": "https://github.com/explodinggradients/ragas",
+          "grade": 3
+        }
+      ],
+      "hard_negatives": [],
+      "answer_key": []
+    },
+    {
+      "id": "GH01",
+      "category": "github_discovery",
+      "query": "Python web scraping library extract clean article text",
+      "intent": "",
+      "expected": [
+        {
+          "url": "https://github.com/adbar/trafilatura",
+          "grade": 3
+        }
+      ],
+      "hard_negatives": [
+        {
+          "url_pattern": "python.org",
+          "reason": "Generic Python page instead of project discovery"
+        }
+      ],
+      "answer_key": []
+    },
+    {
+      "id": "GH02",
+      "category": "github_discovery",
+      "query": "Python open source browser automation Playwright",
+      "intent": "",
+      "expected": [
+        {
+          "url": "https://github.com/microsoft/playwright-python",
+          "grade": 3
+        }
+      ],
+      "hard_negatives": [],
+      "answer_key": []
+    },
+    {
+      "id": "GH03",
+      "category": "github_discovery",
+      "query": "Python open source HTML parsing BeautifulSoup",
+      "intent": "",
+      "expected": [
+        {
+          "url": "https://github.com/wention/BeautifulSoup4",
+          "grade": 3
+        }
+      ],
+      "hard_negatives": [],
+      "answer_key": []
+    },
+    {
+      "id": "GH04",
+      "category": "github_discovery",
+      "query": "Python web crawling framework Scrapy",
+      "intent": "",
+      "expected": [
+        {
+          "url": "https://github.com/scrapy/scrapy",
+          "grade": 3
+        }
+      ],
+      "hard_negatives": [],
+      "answer_key": []
+    },
+    {
+      "id": "GH05",
+      "category": "github_discovery",
+      "query": "Self hosted metasearch engine SearXNG",
+      "intent": "",
+      "expected": [
+        {
+          "url": "https://github.com/searxng/searxng",
+          "grade": 3
+        }
+      ],
+      "hard_negatives": [],
+      "answer_key": []
+    },
+    {
+      "id": "GH06",
+      "category": "github_discovery",
+      "query": "Python FastAPI web framework",
+      "intent": "",
+      "expected": [
+        {
+          "url": "https://github.com/fastapi/fastapi",
+          "grade": 3
+        }
+      ],
+      "hard_negatives": [],
+      "answer_key": []
+    },
+    {
+      "id": "GH07",
+      "category": "github_discovery",
+      "query": "Python HTTP client async requests HTTPX",
+      "intent": "",
+      "expected": [
+        {
+          "url": "https://github.com/encode/httpx",
+          "grade": 3
+        }
+      ],
+      "hard_negatives": [],
+      "answer_key": []
+    },
+    {
+      "id": "GH08",
+      "category": "github_discovery",
+      "query": "Python MCP SDK Model Context Protocol",
+      "intent": "",
+      "expected": [
+        {
+          "url": "https://github.com/modelcontextprotocol/python-sdk",
+          "grade": 3
+        }
+      ],
+      "hard_negatives": [],
+      "answer_key": []
+    },
+    {
+      "id": "GH09",
+      "category": "github_discovery",
+      "query": "Python local LLM inference Ollama",
+      "intent": "",
+      "expected": [
+        {
+          "url": "https://github.com/ollama/ollama",
+          "grade": 3
+        }
+      ],
+      "hard_negatives": [],
+      "answer_key": []
+    },
+    {
+      "id": "GH10",
+      "category": "github_discovery",
+      "query": "Open source local first Python web scraper crawler MCP",
+      "intent": "",
+      "expected": [
+        {
+          "url": "https://github.com/ADEEL-308/speedCrawl",
+          "grade": 3
+        }
+      ],
+      "hard_negatives": [],
+      "answer_key": [
+        "speedCrawl repository is discoverable by its description"
+      ]
+    },
+    {
+      "id": "TS01",
+      "category": "troubleshooting",
+      "query": "Python requests read timeout retry handling",
+      "intent": "",
+      "expected": [
+        {
+          "url": "https://requests.readthedocs.io/en/latest/user/advanced/",
+          "grade": 3
+        }
+      ],
+      "hard_negatives": [],
+      "answer_key": []
+    },
+    {
+      "id": "TS02",
+      "category": "troubleshooting",
+      "query": "Playwright Python navigation timeout page load troubleshooting",
+      "intent": "",
+      "expected": [
+        {
+          "url": "https://playwright.dev/python/docs/api/class-page",
+          "grade": 3
+        }
+      ],
+      "hard_negatives": [],
+      "answer_key": []
+    },
+    {
+      "id": "TS03",
+      "category": "troubleshooting",
+      "query": "BeautifulSoup parser differences html.parser lxml troubleshooting",
+      "intent": "",
+      "expected": [
+        {
+          "url": "https://beautiful-soup-4.readthedocs.io/en/latest/",
+          "grade": 3
+        }
+      ],
+      "hard_negatives": [],
+      "answer_key": []
+    },
+    {
+      "id": "TS04",
+      "category": "troubleshooting",
+      "query": "FastAPI blocking synchronous function inside async endpoint",
+      "intent": "",
+      "expected": [
+        {
+          "url": "https://fastapi.tiangolo.com/async/",
+          "grade": 3
+        }
+      ],
+      "hard_negatives": [],
+      "answer_key": []
+    },
+    {
+      "id": "TS05",
+      "category": "troubleshooting",
+      "query": "SQLite database is locked concurrent writes Python WAL",
+      "intent": "",
+      "expected": [
+        {
+          "url": "https://www.sqlite.org/wal.html",
+          "grade": 3
+        }
+      ],
+      "hard_negatives": [],
+      "answer_key": []
+    },
+    {
+      "id": "TS06",
+      "category": "troubleshooting",
+      "query": "Python asyncio task timeout cancellation handling",
+      "intent": "",
+      "expected": [
+        {
+          "url": "https://docs.python.org/3/library/asyncio-task.html",
+          "grade": 3
+        }
+      ],
+      "hard_negatives": [],
+      "answer_key": []
+    },
+    {
+      "id": "TS07",
+      "category": "troubleshooting",
+      "query": "Python requests HTTP 429 Retry After backoff",
+      "intent": "",
+      "expected": [
+        {
+          "url": "https://requests.readthedocs.io/en/latest/user/quickstart/",
+          "grade": 2
+        }
+      ],
+      "hard_negatives": [],
+      "answer_key": []
+    },
+    {
+      "id": "TS08",
+      "category": "troubleshooting",
+      "query": "GitHub REST API 403 429 secondary rate limit handling",
+      "intent": "",
+      "expected": [
+        {
+          "url": "https://docs.github.com/en/rest/using-the-rest-api/rate-limits-for-the-rest-api",
+          "grade": 3
+        }
+      ],
+      "hard_negatives": [],
+      "answer_key": []
+    },
+    {
+      "id": "TS09",
+      "category": "troubleshooting",
+      "query": "Python pytest mock HTTP requests unit tests",
+      "intent": "",
+      "expected": [
+        {
+          "url": "https://docs.pytest.org/en/stable/how-to/monkeypatch.html",
+          "grade": 3
+        }
+      ],
+      "hard_negatives": [],
+      "answer_key": []
+    },
+    {
+      "id": "TS10",
+      "category": "troubleshooting",
+      "query": "Python robots.txt crawl delay request rate implementation",
+      "intent": "",
+      "expected": [
+        {
+          "url": "https://docs.python.org/3/library/urllib.robotparser.html",
+          "grade": 3
+        }
+      ],
+      "hard_negatives": [],
+      "answer_key": []
+    },
+    {
+      "id": "GK01",
+      "category": "general_knowledge",
+      "query": "What is reciprocal rank fusion and how does it combine rankings",
+      "intent": "",
+      "expected": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Reciprocal_rank_fusion",
+          "grade": 3
+        }
+      ],
+      "hard_negatives": [],
+      "answer_key": []
+    },
+    {
+      "id": "GK02",
+      "category": "general_knowledge",
+      "query": "What is robots.txt and how does it control crawler access",
+      "intent": "",
+      "expected": [
+        {
+          "url": "https://www.rfc-editor.org/rfc/rfc9309",
+          "grade": 3
+        }
+      ],
+      "hard_negatives": [],
+      "answer_key": []
+    },
+    {
+      "id": "GK03",
+      "category": "general_knowledge",
+      "query": "What is SQLite and why is it an embedded database",
+      "intent": "",
+      "expected": [
+        {
+          "url": "https://www.sqlite.org/about.html",
+          "grade": 3
+        }
+      ],
+      "hard_negatives": [],
+      "answer_key": []
+    },
+    {
+      "id": "GK04",
+      "category": "general_knowledge",
+      "query": "What is Model Context Protocol and what problems does it solve",
+      "intent": "",
+      "expected": [
+        {
+          "url": "https://modelcontextprotocol.io/introduction",
+          "grade": 3
+        }
+      ],
+      "hard_negatives": [],
+      "answer_key": []
+    },
+    {
+      "id": "GK05",
+      "category": "general_knowledge",
+      "query": "What is the difference between web crawling and web scraping",
+      "intent": "",
+      "expected": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Web_crawler",
+          "grade": 3
+        },
+        {
+          "url": "https://en.wikipedia.org/wiki/Web_scraping",
+          "grade": 3
+        }
+      ],
+      "hard_negatives": [],
+      "answer_key": []
+    },
+    {
+      "id": "GK06",
+      "category": "general_knowledge",
+      "query": "What is BM25 used for in information retrieval",
+      "intent": "",
+      "expected": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Okapi_BM25",
+          "grade": 3
+        }
+      ],
+      "hard_negatives": [],
+      "answer_key": []
+    },
+    {
+      "id": "GK07",
+      "category": "general_knowledge",
+      "query": "What is retrieval augmented generation and why is it used",
+      "intent": "",
+      "expected": [
+        {
+          "url": "https://arxiv.org/abs/2005.11401",
+          "grade": 3
+        }
+      ],
+      "hard_negatives": [],
+      "answer_key": []
+    },
+    {
+      "id": "GK08",
+      "category": "general_knowledge",
+      "query": "What is HTTP caching and how do ETag and Cache-Control work",
+      "intent": "",
+      "expected": [
+        {
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Caching",
+          "grade": 3
+        }
+      ],
+      "hard_negatives": [],
+      "answer_key": []
+    },
+    {
+      "id": "GK09",
+      "category": "general_knowledge",
+      "query": "What is the latest stable Python release and where is it documented",
+      "intent": "",
+      "expected": [
+        {
+          "url": "https://www.python.org/downloads/",
+          "grade": 3
+        },
+        {
+          "url": "https://devguide.python.org/versions/",
+          "grade": 2
+        }
+      ],
+      "hard_negatives": [],
+      "answer_key": []
+    },
+    {
+      "id": "GK10",
+      "category": "general_knowledge",
+      "query": "What is the current Model Context Protocol specification version",
+      "intent": "",
+      "expected": [
+        {
+          "url": "https://modelcontextprotocol.io/specification/",
+          "grade": 3
+        }
+      ],
+      "hard_negatives": [],
+      "answer_key": []
+    }
+  ]
+}

@@ -10,6 +10,7 @@ from pydantic import BaseModel, ConfigDict, Field
 from . import __version__
 from .crawler import crawl
 from .errors import ExtractionError, FetchError, speedCrawlError, RenderError, RobotsDenied
+from .federated.errors import ConfigError, FederatedSearchError
 from .extract import extract
 from .scraper import scrape
 from .search import search
@@ -47,6 +48,14 @@ class SearchRequest(BaseModel):
     use_cache: bool = True
     scrape_results: bool = False
     scrape_limit: int = Field(3, ge=0, le=10)
+
+
+class FederatedSearchRequest(BaseModel):
+    query: str = Field(min_length=1, max_length=500)
+    limit: int = Field(10, ge=1, le=50)
+    providers: list[str] | None = None
+    include_provider_status: bool = True
+    use_cache: bool = True
 
 
 class CrawlRequest(BaseModel):
@@ -185,6 +194,26 @@ def search_page_get(
             "engines": engines,
         },
     )
+
+
+@app.post("/search/federated")
+def search_federated_page(req: FederatedSearchRequest) -> dict[str, Any]:
+    """Federated search across keyless providers with local ranking."""
+    from .federated import search_federated_sync
+
+    try:
+        response = search_federated_sync(
+            req.query,
+            limit=req.limit,
+            providers=req.providers,
+            include_provider_status=req.include_provider_status,
+            use_cache=req.use_cache,
+        )
+    except (ValueError, ConfigError) as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+    except FederatedSearchError as exc:
+        raise HTTPException(status_code=503, detail=str(exc)) from exc
+    return {"success": True, "data": response.to_dict()}
 
 
 @app.post("/crawl")

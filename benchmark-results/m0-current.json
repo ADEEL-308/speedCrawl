@@ -1,0 +1,856 @@
+{
+  "benchmark": "speedcrawl-search-m0",
+  "version": "m0-v1",
+  "mode": "offline",
+  "query_count": 50,
+  "metrics": {
+    "precision_at_5": 0.0,
+    "precision_at_5_returned": 0.0,
+    "recall_at_10": 0.0,
+    "mrr": 0.0,
+    "ndcg_at_10": 0.0,
+    "duplicate_rate": 0.0
+  },
+  "categories": {
+    "python_engineering": {
+      "precision_at_5": 0.0,
+      "precision_at_5_returned": 0.0,
+      "recall_at_10": 0.0,
+      "mrr": 0.0,
+      "ndcg_at_10": 0.0
+    },
+    "ai_ml_research": {
+      "precision_at_5": 0.0,
+      "precision_at_5_returned": 0.0,
+      "recall_at_10": 0.0,
+      "mrr": 0.0,
+      "ndcg_at_10": 0.0
+    },
+    "github_discovery": {
+      "precision_at_5": 0.0,
+      "precision_at_5_returned": 0.0,
+      "recall_at_10": 0.0,
+      "mrr": 0.0,
+      "ndcg_at_10": 0.0
+    },
+    "troubleshooting": {
+      "precision_at_5": 0.0,
+      "precision_at_5_returned": 0.0,
+      "recall_at_10": 0.0,
+      "mrr": 0.0,
+      "ndcg_at_10": 0.0
+    },
+    "general_knowledge": {
+      "precision_at_5": 0.0,
+      "precision_at_5_returned": 0.0,
+      "recall_at_10": 0.0,
+      "mrr": 0.0,
+      "ndcg_at_10": 0.0
+    }
+  },
+  "providers": {},
+  "failures": [],
+  "queries": [
+    {
+      "id": "PY01",
+      "category": "python_engineering",
+      "query": "Python requests session connection pooling documentation",
+      "result_count": 10,
+      "precision_at_5": 0.0,
+      "precision_at_5_returned": 0.0,
+      "recall_at_10": 0.0,
+      "mrr": 0.0,
+      "ndcg_at_10": 0.0,
+      "duplicates": {
+        "exact": 0.0,
+        "top_10": 0.0,
+        "near_duplicate_pairs": 0
+      }
+    },
+    {
+      "id": "PY02",
+      "category": "python_engineering",
+      "query": "Python trafilatura documentation extract article text",
+      "result_count": 10,
+      "precision_at_5": 0.0,
+      "precision_at_5_returned": 0.0,
+      "recall_at_10": 0.0,
+      "mrr": 0.0,
+      "ndcg_at_10": 0.0,
+      "duplicates": {
+        "exact": 0.0,
+        "top_10": 0.0,
+        "near_duplicate_pairs": 0
+      }
+    },
+    {
+      "id": "PY03",
+      "category": "python_engineering",
+      "query": "BeautifulSoup Python parse HTML documentation",
+      "result_count": 10,
+      "precision_at_5": 0.0,
+      "precision_at_5_returned": 0.0,
+      "recall_at_10": 0.0,
+      "mrr": 0.0,
+      "ndcg_at_10": 0.0,
+      "duplicates": {
+        "exact": 0.0,
+        "top_10": 0.0,
+        "near_duplicate_pairs": 2
+      }
+    },
+    {
+      "id": "PY04",
+      "category": "python_engineering",
+      "query": "Python Playwright browser automation documentation",
+      "result_count": 10,
+      "precision_at_5": 0.0,
+      "precision_at_5_returned": 0.0,
+      "recall_at_10": 0.0,
+      "mrr": 0.0,
+      "ndcg_at_10": 0.0,
+      "duplicates": {
+        "exact": 0.0,
+        "top_10": 0.0,
+        "near_duplicate_pairs": 0
+      }
+    },
+    {
+      "id": "PY05",
+      "category": "python_engineering",
+      "query": "FastAPI Python asynchronous endpoints documentation",
+      "result_count": 10,
+      "precision_at_5": 0.0,
+      "precision_at_5_returned": 0.0,
+      "recall_at_10": 0.0,
+      "mrr": 0.0,
+      "ndcg_at_10": 0.0,
+      "duplicates": {
+        "exact": 0.0,
+        "top_10": 0.0,
+        "near_duplicate_pairs": 2
+      }
+    },
+    {
+      "id": "PY06",
+      "category": "python_engineering",
+      "query": "Python SQLite concurrent access WAL mode documentation",
+      "result_count": 10,
+      "precision_at_5": 0.0,
+      "precision_at_5_returned": 0.0,
+      "recall_at_10": 0.0,
+      "mrr": 0.0,
+      "ndcg_at_10": 0.0,
+      "duplicates": {
+        "exact": 0.0,
+        "top_10": 0.0,
+        "near_duplicate_pairs": 0
+      }
+    },
+    {
+      "id": "PY07",
+      "category": "python_engineering",
+      "query": "Python robots.txt parser urllib robotparser documentation",
+      "result_count": 10,
+      "precision_at_5": 0.0,
+      "precision_at_5_returned": 0.0,
+      "recall_at_10": 0.0,
+      "mrr": 0.0,
+      "ndcg_at_10": 0.0,
+      "duplicates": {
+        "exact": 0.0,
+        "top_10": 0.0,
+        "near_duplicate_pairs": 0
+      }
+    },
+    {
+      "id": "PY08",
+      "category": "python_engineering",
+      "query": "Python httpx async client connection pooling documentation",
+      "result_count": 10,
+      "precision_at_5": 0.0,
+      "precision_at_5_returned": 0.0,
+      "recall_at_10": 0.0,
+      "mrr": 0.0,
+      "ndcg_at_10": 0.0,
+      "duplicates": {
+        "exact": 0.0,
+        "top_10": 0.0,
+        "near_duplicate_pairs": 0
+      }
+    },
+    {
+      "id": "PY09",
+      "category": "python_engineering",
+      "query": "Python asyncio semaphore concurrency documentation",
+      "result_count": 10,
+      "precision_at_5": 0.0,
+      "precision_at_5_returned": 0.0,
+      "recall_at_10": 0.0,
+      "mrr": 0.0,
+      "ndcg_at_10": 0.0,
+      "duplicates": {
+        "exact": 0.0,
+        "top_10": 0.0,
+        "near_duplicate_pairs": 0
+      }
+    },
+    {
+      "id": "PY10",
+      "category": "python_engineering",
+      "query": "Python pytest parametrized tests documentation",
+      "result_count": 10,
+      "precision_at_5": 0.0,
+      "precision_at_5_returned": 0.0,
+      "recall_at_10": 0.0,
+      "mrr": 0.0,
+      "ndcg_at_10": 0.0,
+      "duplicates": {
+        "exact": 0.0,
+        "top_10": 0.0,
+        "near_duplicate_pairs": 0
+      }
+    },
+    {
+      "id": "AI01",
+      "category": "ai_ml_research",
+      "query": "Retrieval augmented generation original research paper",
+      "result_count": 10,
+      "precision_at_5": 0.0,
+      "precision_at_5_returned": 0.0,
+      "recall_at_10": 0.0,
+      "mrr": 0.0,
+      "ndcg_at_10": 0.0,
+      "duplicates": {
+        "exact": 0.0,
+        "top_10": 0.0,
+        "near_duplicate_pairs": 0
+      }
+    },
+    {
+      "id": "AI02",
+      "category": "ai_ml_research",
+      "query": "Attention is all you need transformer architecture paper",
+      "result_count": 10,
+      "precision_at_5": 0.0,
+      "precision_at_5_returned": 0.0,
+      "recall_at_10": 0.0,
+      "mrr": 0.0,
+      "ndcg_at_10": 0.0,
+      "duplicates": {
+        "exact": 0.0,
+        "top_10": 0.0,
+        "near_duplicate_pairs": 6
+      }
+    },
+    {
+      "id": "AI03",
+      "category": "ai_ml_research",
+      "query": "Dense passage retrieval open domain question answering",
+      "result_count": 10,
+      "precision_at_5": 0.0,
+      "precision_at_5_returned": 0.0,
+      "recall_at_10": 0.0,
+      "mrr": 0.0,
+      "ndcg_at_10": 0.0,
+      "duplicates": {
+        "exact": 0.0,
+        "top_10": 0.0,
+        "near_duplicate_pairs": 15
+      }
+    },
+    {
+      "id": "AI04",
+      "category": "ai_ml_research",
+      "query": "BM25 probabilistic relevance ranking information retrieval",
+      "result_count": 10,
+      "precision_at_5": 0.0,
+      "precision_at_5_returned": 0.0,
+      "recall_at_10": 0.0,
+      "mrr": 0.0,
+      "ndcg_at_10": 0.0,
+      "duplicates": {
+        "exact": 0.0,
+        "top_10": 0.0,
+        "near_duplicate_pairs": 15
+      }
+    },
+    {
+      "id": "AI05",
+      "category": "ai_ml_research",
+      "query": "Reciprocal rank fusion combining multiple search rankings",
+      "result_count": 10,
+      "precision_at_5": 0.0,
+      "precision_at_5_returned": 0.0,
+      "recall_at_10": 0.0,
+      "mrr": 0.0,
+      "ndcg_at_10": 0.0,
+      "duplicates": {
+        "exact": 0.0,
+        "top_10": 0.0,
+        "near_duplicate_pairs": 2
+      }
+    },
+    {
+      "id": "AI06",
+      "category": "ai_ml_research",
+      "query": "Sentence BERT sentence embeddings semantic similarity",
+      "result_count": 10,
+      "precision_at_5": 0.0,
+      "precision_at_5_returned": 0.0,
+      "recall_at_10": 0.0,
+      "mrr": 0.0,
+      "ndcg_at_10": 0.0,
+      "duplicates": {
+        "exact": 0.0,
+        "top_10": 0.0,
+        "near_duplicate_pairs": 0
+      }
+    },
+    {
+      "id": "AI07",
+      "category": "ai_ml_research",
+      "query": "LoRA low rank adaptation large language models",
+      "result_count": 10,
+      "precision_at_5": 0.0,
+      "precision_at_5_returned": 0.0,
+      "recall_at_10": 0.0,
+      "mrr": 0.0,
+      "ndcg_at_10": 0.0,
+      "duplicates": {
+        "exact": 0.0,
+        "top_10": 0.0,
+        "near_duplicate_pairs": 3
+      }
+    },
+    {
+      "id": "AI08",
+      "category": "ai_ml_research",
+      "query": "ReAct reasoning and acting language models",
+      "result_count": 10,
+      "precision_at_5": 0.0,
+      "precision_at_5_returned": 0.0,
+      "recall_at_10": 0.0,
+      "mrr": 0.0,
+      "ndcg_at_10": 0.0,
+      "duplicates": {
+        "exact": 0.0,
+        "top_10": 0.0,
+        "near_duplicate_pairs": 0
+      }
+    },
+    {
+      "id": "AI09",
+      "category": "ai_ml_research",
+      "query": "MTEB massive text embedding benchmark",
+      "result_count": 10,
+      "precision_at_5": 0.0,
+      "precision_at_5_returned": 0.0,
+      "recall_at_10": 0.0,
+      "mrr": 0.0,
+      "ndcg_at_10": 0.0,
+      "duplicates": {
+        "exact": 0.0,
+        "top_10": 0.0,
+        "near_duplicate_pairs": 0
+      }
+    },
+    {
+      "id": "AI10",
+      "category": "ai_ml_research",
+      "query": "RAGAS automated evaluation retrieval augmented generation",
+      "result_count": 10,
+      "precision_at_5": 0.0,
+      "precision_at_5_returned": 0.0,
+      "recall_at_10": 0.0,
+      "mrr": 0.0,
+      "ndcg_at_10": 0.0,
+      "duplicates": {
+        "exact": 0.0,
+        "top_10": 0.0,
+        "near_duplicate_pairs": 0
+      }
+    },
+    {
+      "id": "GH01",
+      "category": "github_discovery",
+      "query": "Python web scraping library extract clean article text",
+      "result_count": 10,
+      "precision_at_5": 0.0,
+      "precision_at_5_returned": 0.0,
+      "recall_at_10": 0.0,
+      "mrr": 0.0,
+      "ndcg_at_10": 0.0,
+      "duplicates": {
+        "exact": 0.0,
+        "top_10": 0.0,
+        "near_duplicate_pairs": 0
+      }
+    },
+    {
+      "id": "GH02",
+      "category": "github_discovery",
+      "query": "Python open source browser automation Playwright",
+      "result_count": 10,
+      "precision_at_5": 0.0,
+      "precision_at_5_returned": 0.0,
+      "recall_at_10": 0.0,
+      "mrr": 0.0,
+      "ndcg_at_10": 0.0,
+      "duplicates": {
+        "exact": 0.0,
+        "top_10": 0.0,
+        "near_duplicate_pairs": 0
+      }
+    },
+    {
+      "id": "GH03",
+      "category": "github_discovery",
+      "query": "Python open source HTML parsing BeautifulSoup",
+      "result_count": 10,
+      "precision_at_5": 0.0,
+      "precision_at_5_returned": 0.0,
+      "recall_at_10": 0.0,
+      "mrr": 0.0,
+      "ndcg_at_10": 0.0,
+      "duplicates": {
+        "exact": 0.0,
+        "top_10": 0.0,
+        "near_duplicate_pairs": 0
+      }
+    },
+    {
+      "id": "GH04",
+      "category": "github_discovery",
+      "query": "Python web crawling framework Scrapy",
+      "result_count": 10,
+      "precision_at_5": 0.0,
+      "precision_at_5_returned": 0.0,
+      "recall_at_10": 0.0,
+      "mrr": 0.0,
+      "ndcg_at_10": 0.0,
+      "duplicates": {
+        "exact": 0.0,
+        "top_10": 0.0,
+        "near_duplicate_pairs": 0
+      }
+    },
+    {
+      "id": "GH05",
+      "category": "github_discovery",
+      "query": "Self hosted metasearch engine SearXNG",
+      "result_count": 10,
+      "precision_at_5": 0.0,
+      "precision_at_5_returned": 0.0,
+      "recall_at_10": 0.0,
+      "mrr": 0.0,
+      "ndcg_at_10": 0.0,
+      "duplicates": {
+        "exact": 0.0,
+        "top_10": 0.0,
+        "near_duplicate_pairs": 3
+      }
+    },
+    {
+      "id": "GH06",
+      "category": "github_discovery",
+      "query": "Python FastAPI web framework",
+      "result_count": 10,
+      "precision_at_5": 0.0,
+      "precision_at_5_returned": 0.0,
+      "recall_at_10": 0.0,
+      "mrr": 0.0,
+      "ndcg_at_10": 0.0,
+      "duplicates": {
+        "exact": 0.0,
+        "top_10": 0.0,
+        "near_duplicate_pairs": 0
+      }
+    },
+    {
+      "id": "GH07",
+      "category": "github_discovery",
+      "query": "Python HTTP client async requests HTTPX",
+      "result_count": 10,
+      "precision_at_5": 0.0,
+      "precision_at_5_returned": 0.0,
+      "recall_at_10": 0.0,
+      "mrr": 0.0,
+      "ndcg_at_10": 0.0,
+      "duplicates": {
+        "exact": 0.0,
+        "top_10": 0.0,
+        "near_duplicate_pairs": 0
+      }
+    },
+    {
+      "id": "GH08",
+      "category": "github_discovery",
+      "query": "Python MCP SDK Model Context Protocol",
+      "result_count": 10,
+      "precision_at_5": 0.0,
+      "precision_at_5_returned": 0.0,
+      "recall_at_10": 0.0,
+      "mrr": 0.0,
+      "ndcg_at_10": 0.0,
+      "duplicates": {
+        "exact": 0.0,
+        "top_10": 0.0,
+        "near_duplicate_pairs": 0
+      }
+    },
+    {
+      "id": "GH09",
+      "category": "github_discovery",
+      "query": "Python local LLM inference Ollama",
+      "result_count": 10,
+      "precision_at_5": 0.0,
+      "precision_at_5_returned": 0.0,
+      "recall_at_10": 0.0,
+      "mrr": 0.0,
+      "ndcg_at_10": 0.0,
+      "duplicates": {
+        "exact": 0.0,
+        "top_10": 0.0,
+        "near_duplicate_pairs": 0
+      }
+    },
+    {
+      "id": "GH10",
+      "category": "github_discovery",
+      "query": "Open source local first Python web scraper crawler MCP",
+      "result_count": 10,
+      "precision_at_5": 0.0,
+      "precision_at_5_returned": 0.0,
+      "recall_at_10": 0.0,
+      "mrr": 0.0,
+      "ndcg_at_10": 0.0,
+      "duplicates": {
+        "exact": 0.0,
+        "top_10": 0.0,
+        "near_duplicate_pairs": 0
+      }
+    },
+    {
+      "id": "TS01",
+      "category": "troubleshooting",
+      "query": "Python requests read timeout retry handling",
+      "result_count": 10,
+      "precision_at_5": 0.0,
+      "precision_at_5_returned": 0.0,
+      "recall_at_10": 0.0,
+      "mrr": 0.0,
+      "ndcg_at_10": 0.0,
+      "duplicates": {
+        "exact": 0.0,
+        "top_10": 0.0,
+        "near_duplicate_pairs": 0
+      }
+    },
+    {
+      "id": "TS02",
+      "category": "troubleshooting",
+      "query": "Playwright Python navigation timeout page load troubleshooting",
+      "result_count": 10,
+      "precision_at_5": 0.0,
+      "precision_at_5_returned": 0.0,
+      "recall_at_10": 0.0,
+      "mrr": 0.0,
+      "ndcg_at_10": 0.0,
+      "duplicates": {
+        "exact": 0.0,
+        "top_10": 0.0,
+        "near_duplicate_pairs": 3
+      }
+    },
+    {
+      "id": "TS03",
+      "category": "troubleshooting",
+      "query": "BeautifulSoup parser differences html.parser lxml troubleshooting",
+      "result_count": 10,
+      "precision_at_5": 0.0,
+      "precision_at_5_returned": 0.0,
+      "recall_at_10": 0.0,
+      "mrr": 0.0,
+      "ndcg_at_10": 0.0,
+      "duplicates": {
+        "exact": 0.0,
+        "top_10": 0.0,
+        "near_duplicate_pairs": 4
+      }
+    },
+    {
+      "id": "TS04",
+      "category": "troubleshooting",
+      "query": "FastAPI blocking synchronous function inside async endpoint",
+      "result_count": 10,
+      "precision_at_5": 0.0,
+      "precision_at_5_returned": 0.0,
+      "recall_at_10": 0.0,
+      "mrr": 0.0,
+      "ndcg_at_10": 0.0,
+      "duplicates": {
+        "exact": 0.0,
+        "top_10": 0.0,
+        "near_duplicate_pairs": 0
+      }
+    },
+    {
+      "id": "TS05",
+      "category": "troubleshooting",
+      "query": "SQLite database is locked concurrent writes Python WAL",
+      "result_count": 10,
+      "precision_at_5": 0.0,
+      "precision_at_5_returned": 0.0,
+      "recall_at_10": 0.0,
+      "mrr": 0.0,
+      "ndcg_at_10": 0.0,
+      "duplicates": {
+        "exact": 0.0,
+        "top_10": 0.0,
+        "near_duplicate_pairs": 1
+      }
+    },
+    {
+      "id": "TS06",
+      "category": "troubleshooting",
+      "query": "Python asyncio task timeout cancellation handling",
+      "result_count": 10,
+      "precision_at_5": 0.0,
+      "precision_at_5_returned": 0.0,
+      "recall_at_10": 0.0,
+      "mrr": 0.0,
+      "ndcg_at_10": 0.0,
+      "duplicates": {
+        "exact": 0.0,
+        "top_10": 0.0,
+        "near_duplicate_pairs": 0
+      }
+    },
+    {
+      "id": "TS07",
+      "category": "troubleshooting",
+      "query": "Python requests HTTP 429 Retry After backoff",
+      "result_count": 10,
+      "precision_at_5": 0.0,
+      "precision_at_5_returned": 0.0,
+      "recall_at_10": 0.0,
+      "mrr": 0.0,
+      "ndcg_at_10": 0.0,
+      "duplicates": {
+        "exact": 0.0,
+        "top_10": 0.0,
+        "near_duplicate_pairs": 0
+      }
+    },
+    {
+      "id": "TS08",
+      "category": "troubleshooting",
+      "query": "GitHub REST API 403 429 secondary rate limit handling",
+      "result_count": 10,
+      "precision_at_5": 0.0,
+      "precision_at_5_returned": 0.0,
+      "recall_at_10": 0.0,
+      "mrr": 0.0,
+      "ndcg_at_10": 0.0,
+      "duplicates": {
+        "exact": 0.0,
+        "top_10": 0.0,
+        "near_duplicate_pairs": 0
+      }
+    },
+    {
+      "id": "TS09",
+      "category": "troubleshooting",
+      "query": "Python pytest mock HTTP requests unit tests",
+      "result_count": 10,
+      "precision_at_5": 0.0,
+      "precision_at_5_returned": 0.0,
+      "recall_at_10": 0.0,
+      "mrr": 0.0,
+      "ndcg_at_10": 0.0,
+      "duplicates": {
+        "exact": 0.0,
+        "top_10": 0.0,
+        "near_duplicate_pairs": 0
+      }
+    },
+    {
+      "id": "TS10",
+      "category": "troubleshooting",
+      "query": "Python robots.txt crawl delay request rate implementation",
+      "result_count": 10,
+      "precision_at_5": 0.0,
+      "precision_at_5_returned": 0.0,
+      "recall_at_10": 0.0,
+      "mrr": 0.0,
+      "ndcg_at_10": 0.0,
+      "duplicates": {
+        "exact": 0.0,
+        "top_10": 0.0,
+        "near_duplicate_pairs": 0
+      }
+    },
+    {
+      "id": "GK01",
+      "category": "general_knowledge",
+      "query": "What is reciprocal rank fusion and how does it combine rankings",
+      "result_count": 10,
+      "precision_at_5": 0.0,
+      "precision_at_5_returned": 0.0,
+      "recall_at_10": 0.0,
+      "mrr": 0.0,
+      "ndcg_at_10": 0.0,
+      "duplicates": {
+        "exact": 0.0,
+        "top_10": 0.0,
+        "near_duplicate_pairs": 10
+      }
+    },
+    {
+      "id": "GK02",
+      "category": "general_knowledge",
+      "query": "What is robots.txt and how does it control crawler access",
+      "result_count": 10,
+      "precision_at_5": 0.0,
+      "precision_at_5_returned": 0.0,
+      "recall_at_10": 0.0,
+      "mrr": 0.0,
+      "ndcg_at_10": 0.0,
+      "duplicates": {
+        "exact": 0.0,
+        "top_10": 0.0,
+        "near_duplicate_pairs": 0
+      }
+    },
+    {
+      "id": "GK03",
+      "category": "general_knowledge",
+      "query": "What is SQLite and why is it an embedded database",
+      "result_count": 10,
+      "precision_at_5": 0.0,
+      "precision_at_5_returned": 0.0,
+      "recall_at_10": 0.0,
+      "mrr": 0.0,
+      "ndcg_at_10": 0.0,
+      "duplicates": {
+        "exact": 0.0,
+        "top_10": 0.0,
+        "near_duplicate_pairs": 1
+      }
+    },
+    {
+      "id": "GK04",
+      "category": "general_knowledge",
+      "query": "What is Model Context Protocol and what problems does it solve",
+      "result_count": 10,
+      "precision_at_5": 0.0,
+      "precision_at_5_returned": 0.0,
+      "recall_at_10": 0.0,
+      "mrr": 0.0,
+      "ndcg_at_10": 0.0,
+      "duplicates": {
+        "exact": 0.0,
+        "top_10": 0.0,
+        "near_duplicate_pairs": 0
+      }
+    },
+    {
+      "id": "GK05",
+      "category": "general_knowledge",
+      "query": "What is the difference between web crawling and web scraping",
+      "result_count": 10,
+      "precision_at_5": 0.0,
+      "precision_at_5_returned": 0.0,
+      "recall_at_10": 0.0,
+      "mrr": 0.0,
+      "ndcg_at_10": 0.0,
+      "duplicates": {
+        "exact": 0.0,
+        "top_10": 0.0,
+        "near_duplicate_pairs": 0
+      }
+    },
+    {
+      "id": "GK06",
+      "category": "general_knowledge",
+      "query": "What is BM25 used for in information retrieval",
+      "result_count": 10,
+      "precision_at_5": 0.0,
+      "precision_at_5_returned": 0.0,
+      "recall_at_10": 0.0,
+      "mrr": 0.0,
+      "ndcg_at_10": 0.0,
+      "duplicates": {
+        "exact": 0.0,
+        "top_10": 0.0,
+        "near_duplicate_pairs": 0
+      }
+    },
+    {
+      "id": "GK07",
+      "category": "general_knowledge",
+      "query": "What is retrieval augmented generation and why is it used",
+      "result_count": 10,
+      "precision_at_5": 0.0,
+      "precision_at_5_returned": 0.0,
+      "recall_at_10": 0.0,
+      "mrr": 0.0,
+      "ndcg_at_10": 0.0,
+      "duplicates": {
+        "exact": 0.0,
+        "top_10": 0.0,
+        "near_duplicate_pairs": 0
+      }
+    },
+    {
+      "id": "GK08",
+      "category": "general_knowledge",
+      "query": "What is HTTP caching and how do ETag and Cache-Control work",
+      "result_count": 10,
+      "precision_at_5": 0.0,
+      "precision_at_5_returned": 0.0,
+      "recall_at_10": 0.0,
+      "mrr": 0.0,
+      "ndcg_at_10": 0.0,
+      "duplicates": {
+        "exact": 0.0,
+        "top_10": 0.0,
+        "near_duplicate_pairs": 0
+      }
+    },
+    {
+      "id": "GK09",
+      "category": "general_knowledge",
+      "query": "What is the latest stable Python release and where is it documented",
+      "result_count": 10,
+      "precision_at_5": 0.0,
+      "precision_at_5_returned": 0.0,
+      "recall_at_10": 0.0,
+      "mrr": 0.0,
+      "ndcg_at_10": 0.0,
+      "duplicates": {
+        "exact": 0.0,
+        "top_10": 0.0,
+        "near_duplicate_pairs": 0
+      }
+    },
+    {
+      "id": "GK10",
+      "category": "general_knowledge",
+      "query": "What is the current Model Context Protocol specification version",
+      "result_count": 9,
+      "precision_at_5": 0.0,
+      "precision_at_5_returned": 0.0,
+      "recall_at_10": 0.0,
+      "mrr": 0.0,
+      "ndcg_at_10": 0.0,
+      "duplicates": {
+        "exact": 0.0,
+        "top_10": 0.0,
+        "near_duplicate_pairs": 0
+      }
+    }
+  ],
+  "system": "current"
+}
