@@ -215,7 +215,9 @@ def search(
             else:
                 hits = search_bing(query, limit=limit, timeout=timeout)
             used = name
-            break
+            if hits:
+                break
+            errors.append(f"{name}: no results")
         except (requests.RequestException, ValueError, KeyError) as exc:
             errors.append(f"{name}: {exc}")
 

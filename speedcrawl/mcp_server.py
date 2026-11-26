@@ -67,7 +67,7 @@ def scrape_page(
 def search_web(
     query: str,
     limit: int = 10,
-    provider: str = "auto",
+    provider: str | None = None,
     scrape_results: bool = False,
     engines: str = "google",
 ) -> dict[str, Any]:
@@ -76,7 +76,7 @@ def search_web(
     Args:
         query: Search terms.
         limit: Number of results (1-50).
-        provider: 'auto' (local SearXNG then Bing), 'searxng', 'duckduckgo' or 'bing'.
+        provider: 'auto' (local SearXNG then Bing), 'searxng', 'duckduckgo' or 'bing'; omit to use SPEEDCRAWL_SEARCH_PROVIDER or 'auto'.
         scrape_results: Also attach full Markdown for the top results.
         engines: SearXNG engine(s) to use; 'google' by default.
     """
